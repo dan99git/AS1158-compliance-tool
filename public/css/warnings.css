@@ -1,0 +1,46 @@
+/* Warning Modal Styles */
+.warning-modal-content {
+  border-left: 5px solid #f8d7da;
+  background-color: #fff;
+}
+
+body.dark-mode .warning-modal-content {
+  border-left: 5px solid #8b0000;
+  background-color: #3a3a3a;
+}
+
+.warning-modal-content h3 {
+  color: #721c24;
+  margin-top: 0;
+}
+
+body.dark-mode .warning-modal-content h3 {
+  color: #ff6b6b;
+}
+
+.warning-modal-content p {
+  color: #721c24;
+  font-weight: 500;
+}
+
+body.dark-mode .warning-modal-content p {
+  color: #eee;
+}
+
+/* Close button styling */
+.close-modal {
+  color: #aaa;
+  transition: color 0.3s;
+}
+
+.close-modal:hover {
+  color: #000;
+}
+
+body.dark-mode .close-modal {
+  color: #aaa;
+}
+
+body.dark-mode .close-modal:hover {
+  color: #fff;
+}

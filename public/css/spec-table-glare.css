@@ -1,0 +1,91 @@
+/* Table styles for Control of Glare & UWL LTP's tab */
+.spec-table-glare {
+  width: 100%;
+  margin: 0 auto;
+  table-layout: auto;
+  border-collapse: collapse;
+  min-width: 1800px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.spec-table-glare th,
+.spec-table-glare td {
+  padding: 4px 1px; /* Reduced padding */
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+  font-size: 11px;
+  border: 1px solid #ccc;
+  min-width: 50px;
+  max-width: none;
+}
+.spec-table-glare th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  border: 1px solid #000;
+}
+.spec-table-glare .header-main {
+  background-color: #e6e6e6;
+  font-size: 13px;
+  padding: 8px 4px;
+}
+.spec-table-glare .header-sub {
+  background-color: #f0f0f0;
+  font-size: 12px;
+  padding: 6px 4px;
+}
+body.dark-mode .spec-table-glare th,
+body.dark-mode .spec-table-glare td {
+  border-color: #555;
+  color: #eee;
+}
+body.dark-mode .spec-table-glare .header-main,
+body.dark-mode .spec-table-glare .header-sub {
+  background-color: #444;
+  color: #eee;
+  border-color: #666;
+}
+
+/* Narrow Item No. column */
+.spec-table-glare .col-item-no { 
+  width: 35px !important; 
+  min-width: 35px !important; 
+}
+
+/* Narrow columns for single-digit values */
+.spec-table-glare th:nth-child(3), /* Symbol */
+.spec-table-glare td:nth-child(3) {
+  width: 50px !important;
+  min-width: 50px !important;
+  max-width: 50px !important;
+}
+
+.spec-table-glare th:nth-child(4), /* Quant */
+.spec-table-glare td:nth-child(4) {
+  width: 45px !important;
+  min-width: 45px !important;
+  max-width: 45px !important;
+}
+
+.spec-table-glare th:nth-child(6), /* Mounting Height (M) */
+.spec-table-glare td:nth-child(6) {
+  width: 60px !important;
+  min-width: 60px !important;
+  max-width: 60px !important;
+}
+
+.spec-table-glare th:nth-child(7), /* Tilt (Deg) */
+.spec-table-glare td:nth-child(7) {
+  width: 50px !important;
+  min-width: 50px !important;
+  max-width: 50px !important;
+}
+
+/* Enable text wrapping for specific column headers */
+.spec-table-glare th.wrap-header {
+  white-space: normal;
+  word-wrap: break-word;
+  max-width: 80px;
+  min-width: 60px;
+  line-height: 1.3;
+}

@@ -1,0 +1,30 @@
+/* General Table Styles (moved from styles.css for modularization) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+th {
+  background-color: #f2f2f2;
+}
+body.dark-mode th {
+  background-color: #444;
+  color: #eee;
+  border-color: #555;
+}
+tr:nth-child(even) {
+  background-color: #f5f7fa;
+}
+body.dark-mode tr:nth-child(even) {
+  background-color: #3a3a3a;
+}
+body.dark-mode tr:nth-child(odd) {
+  background-color: #333;
+  border-color: #555;
+  color: #eee;
+}

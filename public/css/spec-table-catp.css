@@ -1,0 +1,231 @@
+/* Table styles for Category P LTP's tab - Replicated from .spec-table and .spec-table-glare */
+.spec-table-catp {
+  width: 100%;
+  margin: 0 auto;
+  table-layout: auto; /* Changed from fixed to auto */
+  border-collapse: collapse;
+  min-width: 1800px; /* Ensure table is wide enough to show all columns */
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.spec-table-catp th,
+.spec-table-catp td {
+  padding: 2px 1px; /* Reduced vertical and horizontal padding */
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+  font-size: 11px;
+  height: auto;
+  border: 1px solid #ccc;
+  min-width: 50px;
+  max-width: none;
+}
+
+/* Header styles for spec table */
+.spec-table-catp th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  border: 1px solid #000; /* Standard header cell border */
+  padding: 4px;
+  vertical-align: middle;
+}
+
+.spec-table-catp .header-main {
+  background-color: #e6e6e6;
+  font-weight: bold;
+  padding: 8px 4px;
+  font-size: 13px;
+  line-height: 1.2;
+  border: 1px solid #000; /* Corrected to 1px */
+  text-align: center;
+}
+
+.spec-table-catp .header-sub {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  padding: 6px 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  border: 1px solid #000; /* Corrected to 1px */
+  text-align: center;
+}
+
+/* Column width specifications - Replicated from .spec-table in styles.css */
+.spec-table-catp .col-item-no { width: 35px !important; min-width: 35px !important; } /* Narrowed Item No. */
+.spec-table-catp .col-make-model { width: auto !important; min-width: 200px !important; max-width: none !important; }
+.spec-table-catp .col-symbol { width: 60px; }
+.spec-table-catp .col-quant { width: 50px; }
+.spec-table-catp .col-lumens { width: 90px; }
+.spec-table-catp .col-height { width: 70px; }
+.spec-table-catp .col-tilt { width: 50px; }
+.spec-table-catp .col-category { width: auto !important; min-width: 220px !important; max-width: none !important; } /* Widened min-width */
+.spec-table-catp .col-application { width: 90px; }
+.spec-table-catp .col-intensity { width: 70px; }
+.spec-table-catp .col-angle { width: 90px; }
+.spec-table-catp .col-lr { width: 50px; }
+.spec-table-catp .col-lp { width: 50px; }
+.spec-table-catp .col-dgip { width: 70px; }
+.spec-table-catp .col-dgip-max { width: 70px; }
+.spec-table-catp .col-min-req { width: 70px; }
+.spec-table-catp .col-actual { width: 70px; }
+
+/* Narrow columns for flux-based parameters */
+.spec-table-catp .col-avg-horiz-measured,
+.spec-table-catp .col-avg-horiz-req,
+.spec-table-catp .col-point-horiz-measured,
+.spec-table-catp .col-point-horiz-req,
+.spec-table-catp .col-illum-unif-measured,
+.spec-table-catp .col-illum-unif-req,
+.spec-table-catp .col-point-vert-measured,
+.spec-table-catp .col-point-vert-req {
+  width: 50px; /* Removed !important, further reduced width */
+  min-width: 50px; 
+  white-space: normal; /* Allow wrapping */
+}
+
+/* Reduce width for Annual Operating Hours and TM21 L70 columns */
+.spec-table-catp th.narrow-col {
+  max-width: 70px !important;
+  min-width: 60px !important;
+  width: 65px !important;
+  white-space: normal;
+  word-wrap: break-word;
+  line-height: 1.2;
+}
+
+/* Allow description column (3rd child td in tbody) to wrap and take space */
+.spec-table-catp tbody td:nth-child(3) { 
+  white-space: normal !important; /* Allow wrapping */
+  min-width: 150px; /* Give it more minimum space */
+  text-align: left; /* Align text left for readability */
+  vertical-align: top; /* Align text top */
+}
+
+/* Form controls inside Category P table cells - Revised for "plain text" appearance */
+.spec-table-catp td input[type="number"],
+.spec-table-catp td input[type="text"],
+.spec-table-catp td select {
+  /* Core styles for plain text look */
+  border: none !important; /* Override default borders */
+  background: transparent !important; /* Override default background */
+  appearance: none !important; /* Remove browser default styling */
+  -webkit-appearance: none !important; /* Remove browser default styling (Safari/Chrome) */
+  -moz-appearance: none !important; /* Remove browser default styling (Firefox) */
+  outline: none !important; /* Remove focus outline */
+  box-shadow: none !important; /* Remove any potential shadow */
+  
+  /* Sizing and Alignment */
+  width: 100%; /* Fill cell width */
+  height: auto; /* Allow height to match content/line-height */
+  padding: 0 2px; /* Minimal horizontal padding */
+  margin: 0; /* Remove default margins */
+  box-sizing: border-box; /* Include padding/border in width */
+  vertical-align: middle; /* Align with cell content */
+  text-align: center; /* Match cell text alignment */
+
+  /* Font Inheritance */
+  font-size: 11px !important; /* Explicit size instead of inherit */
+  font-family: inherit; /* Use cell font family */
+  color: #333 !important; /* Explicit color instead of inherit */
+  font-weight: normal !important; /* Explicit weight */
+  line-height: inherit; /* Use cell line height */
+}
+
+/* Hide dropdown arrow specifically for the Lighting Sub-Categories select (2nd td in tbody) */
+.spec-table-catp tbody td:nth-child(2) select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important; /* Ensure no background arrow */
+}
+
+/* General select styling */
+.spec-table-catp td select {
+  /* Keep other styles like border: none, background: transparent */
+  text-indent: 0.01px; /* Helps in some browsers */
+  text-overflow: ''; /* Helps in some browsers */
+}
+
+
+/* Remove number input spinners */
+.spec-table-catp td input[type="number"]::-webkit-inner-spin-button,
+.spec-table-catp td input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.spec-table-catp td input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+
+/* Prevent overflow and ensure vertical centering (already present, keep) */
+.spec-table-catp td {
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+/* Optional: Make empty cells less visible */
+.spec-table-catp td:empty {
+  background: #fafbfc;
+}
+
+/* Dark mode overrides - Replicated from .spec-table in styles.css */
+body.dark-mode .spec-table-catp th,
+body.dark-mode .spec-table-catp td {
+  border-color: #555;
+  color: #eee;
+}
+
+body.dark-mode .spec-table-catp tr:nth-child(even) td {
+  background-color: #3a3a3a !important;
+}
+
+body.dark-mode .spec-table-catp tr:nth-child(odd) td {
+  background-color: #333 !important;
+}
+
+body.dark-mode .spec-table-catp th { /* Ensure dark mode border applies to all th */
+  border-color: #555; 
+}
+
+body.dark-mode .spec-table-catp .header-main,
+body.dark-mode .spec-table-catp .header-sub {
+  background-color: #444;
+  color: #eee;
+  border-color: #555; /* Use consistent dark border color */
+}
+
+/* Dark mode overrides for inputs/selects - Ensure they remain transparent and inherit color */
+body.dark-mode .spec-table-catp td input[type="number"],
+body.dark-mode .spec-table-catp td input[type="text"],
+body.dark-mode .spec-table-catp td select {
+  background: transparent !important; 
+  color: #eee !important; /* Explicit color for dark mode visibility */
+  border: none !important; 
+}
+
+body.dark-mode .spec-table-catp td:empty {
+  background: #222;
+}
+
+/* Compliance status colors - Replicated from styles.css */
+.spec-table-catp .compliant {
+  color: #00a000 !important;
+  font-weight: bold;
+}
+
+body.dark-mode .spec-table-catp .compliant {
+  color: #4caf50 !important;
+  font-weight: bold;
+}
+
+.spec-table-catp .non-compliant {
+  color: #ff0000 !important;
+  font-weight: bold;
+}
+
+body.dark-mode .spec-table-catp .non-compliant {
+  color: #ff6b6b !important;
+  font-weight: bold;
+}

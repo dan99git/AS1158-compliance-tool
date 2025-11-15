@@ -1,0 +1,19 @@
+.main-content {
+  max-width: 1800px;
+  margin-left: 25mm;
+  margin-right: 25mm;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+@media (max-width: 1200px) {
+  .main-content {
+    margin-left: 10mm;
+    margin-right: 10mm;
+  }
+}
+@media (max-width: 700px) {
+  .main-content {
+    margin-left: 2vw;
+    margin-right: 2vw;
+  }
+}

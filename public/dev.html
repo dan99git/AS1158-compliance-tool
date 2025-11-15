@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Development Lab - Experimental Features</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dev.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <div class="main-content">
+    <div class="container">
+      <!-- Header -->
+      <div class="header-section" style="margin-bottom: 0;">
+        <div class="header-flex-row">
+          <div class="utility-buttons">
+            <button class="utility-button" id="back-to-main">← Back to Main App</button>
+            <button class="utility-button" id="toggle-dark">Dark Mode</button>
+          </div>
+          <div class="logo-container">
+            <img src="images/logo-light.png" class="logo light-mode-image" alt="Logo" />
+            <img src="images/logo-dark.png" class="logo dark-mode-image" alt="Logo" />
+          </div>
+        </div>
+      </div>
+
+      <h1 style="margin-top: 0; margin-bottom: 2px;">Development Lab</h1>
+      <h2 class="subtitle" style="margin-top: 0;">Experimental Features & UI Testing</h2>
+
+      <!-- Warning Banner -->
+      <div class="dev-warning">
+        ⚠️ <strong>DEVELOPMENT ENVIRONMENT</strong> - Features here are experimental and may be unstable
+      </div>
+
+      <!-- Main Tab Navigation -->
+      <div class="tab">
+        <button class="tablinks active" data-tab="IsoContours">Iso-Contour Plots</button>
+        <button class="tablinks" data-tab="CandelaTable">Candela Heatmap</button>
+        <button class="tablinks" data-tab="LCS">LCS / BUG Rating</button>
+        <button class="tablinks" data-tab="DataExplorer">Data Explorer</button>
+        <button class="tablinks" data-tab="GridVisualizer">Grid Visualizer</button>
+        <button class="tablinks" data-tab="Playground">Playground</button>
+      </div>
+
+      <!-- Iso-Contour Plots Tab -->
+      <div id="IsoContours" class="tabcontent active" style="display:block;">
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>IES File Loader</h3>
+              <p class="collapsible-card__subtitle">Load photometric data for visualization</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <div style="margin-bottom:20px; display:flex; align-items:center; gap:15px;">
+              <select id="dev-files-select" class="stored-files-select" style="padding:8px; min-width:200px;">
+                <option value="">Select Saved File</option>
+              </select>
+              <label for="dev-file-input" class="file-label">Choose IES File</label>
+              <input type="file" id="dev-file-input" accept=".ies" style="display:none;">
+              <button id="dev-clear-file" class="utility-button">Clear</button>
+            </div>
+            <div id="dev-file-status" style="padding:10px; background:#f5f5f5; border-radius:5px; font-family:monospace; font-size:12px;">
+              No file loaded
+            </div>
+          </div>
+        </section>
+
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>Iso-Candela Plot</h3>
+              <p class="collapsible-card__subtitle">Polar intensity distribution with contour lines</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <div class="controls-row">
+              <label>
+                Tilt Angle (°):
+                <input type="number" id="iso-candela-tilt" value="0" step="0.1" min="-90" max="90" style="width:80px; margin-left:10px;">
+              </label>
+              <label style="margin-left:20px;">
+                Contour Levels:
+                <select id="iso-candela-levels" style="margin-left:10px;">
+                  <option value="5">5 levels</option>
+                  <option value="9" selected>9 levels</option>
+                  <option value="15">15 levels</option>
+                </select>
+              </label>
+              <button id="generate-iso-candela" class="action-button" style="margin-left:20px;">Generate Plot</button>
+            </div>
+            <div id="iso-candela-container" class="plot-container">
+              <canvas id="iso-candela-canvas" width="800" height="800"></canvas>
+            </div>
+            <div id="iso-candela-legend" class="plot-legend"></div>
+          </div>
+        </section>
+
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>Iso-Illuminance Plot</h3>
+              <p class="collapsible-card__subtitle">Surface illuminance distribution (lux)</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <div class="controls-row">
+              <label>
+                Mounting Height (m):
+                <input type="number" id="iso-illum-height" value="8.0" step="0.1" min="1" max="20" style="width:80px; margin-left:10px;">
+              </label>
+              <label style="margin-left:20px;">
+                Grid Size (m):
+                <input type="number" id="iso-illum-grid" value="20" step="1" min="5" max="50" style="width:80px; margin-left:10px;">
+              </label>
+              <label style="margin-left:20px;">
+                Resolution:
+                <select id="iso-illum-resolution" style="margin-left:10px;">
+                  <option value="0.5">Coarse (0.5m)</option>
+                  <option value="0.25" selected>Medium (0.25m)</option>
+                  <option value="0.1">Fine (0.1m)</option>
+                </select>
+              </label>
+              <button id="generate-iso-illuminance" class="action-button" style="margin-left:20px;">Generate Plot</button>
+            </div>
+            <div id="iso-illuminance-container" class="plot-container">
+              <canvas id="iso-illuminance-canvas" width="800" height="800"></canvas>
+            </div>
+            <div id="iso-illuminance-legend" class="plot-legend"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Candela Heatmap Tab -->
+      <div id="CandelaTable" class="tabcontent" style="display:none;">
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>Candela Table with Heatmap</h3>
+              <p class="collapsible-card__subtitle">Intensity distribution with experimental color-coding</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <div class="controls-row">
+              <label>
+                <input type="checkbox" id="heatmap-enabled" checked>
+                Enable Heatmap
+              </label>
+              <label style="margin-left:20px;">
+                Color Scheme:
+                <select id="heatmap-scheme">
+                  <option value="thermal" selected>Thermal (Blue→Red)</option>
+                  <option value="viridis">Viridis</option>
+                  <option value="grayscale">Grayscale</option>
+                  <option value="spectral">Spectral</option>
+                </select>
+              </label>
+              <label style="margin-left:20px;">
+                Intensity:
+                <input type="range" id="heatmap-intensity" min="0" max="100" value="80" style="width:150px;">
+                <span id="heatmap-intensity-value">80%</span>
+              </label>
+              <label style="margin-left:20px;">
+                Tilt Angle (°):
+                <input type="number" id="candela-tilt" value="0" step="0.1" min="-90" max="90" style="width:80px;">
+              </label>
+              <button id="update-candela-table" class="action-button" style="margin-left:20px;">Update Table</button>
+            </div>
+            <div id="candela-table-wrapper" style="overflow:auto; max-height:600px; margin-top:20px;">
+              <table id="dev-candela-table" style="border-collapse:collapse; font-size:11px;">
+                <tbody>
+                  <tr><td style="padding:20px; text-align:center;">Load an IES file to view candela table</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="candela-table-stats" style="margin-top:15px; padding:10px; background:#f5f5f5; border-radius:5px; font-size:12px;">
+              <strong>Statistics:</strong> No data loaded
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- LCS / BUG Rating Tab -->
+      <div id="LCS" class="tabcontent" style="display:none;">
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>IESNA Luminaire Classification System (LCS)</h3>
+              <p class="collapsible-card__subtitle">TM-15 BUG Rating: Backlight, Uplight, Glare analysis</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <div class="controls-row">
+              <label>
+                Tilt Angle (°):
+                <input type="number" id="lcs-tilt" value="0" step="0.1" min="-90" max="90" style="width:80px; margin-left:10px;">
+              </label>
+              <button id="calculate-lcs" class="action-button" style="margin-left:20px;">Calculate LCS Report</button>
+              <button id="export-lcs" class="utility-button" style="margin-left:10px;">Export Report</button>
+            </div>
+            
+            <div id="lcs-status" style="padding:10px; background:#f5f5f5; border-radius:5px; margin:15px 0; font-size:12px;">
+              Load an IES file and click "Calculate LCS Report"
+            </div>
+
+            <!-- BUG Rating Summary -->
+            <div id="bug-rating-summary" style="display:none; margin:20px 0;">
+              <h3>BUG Rating: <span id="bug-rating-display" style="font-family:monospace; font-size:28px; color:#007bff;">-</span></h3>
+              <p style="font-size:13px; color:#666; margin-top:5px;">Per IESNA TM-15-11 Addendum A | Lower ratings = Better control</p>
+              
+              <!-- Backlight Table (IES TM-15 Table A-1) -->
+              <div style="margin:20px 0;">
+                <h4>Backlight Rating (B) - Table A-1</h4>
+                <table id="bug-b-table" style="width:100%; border-collapse:collapse; font-size:11px;">
+                  <thead>
+                    <tr style="background:#f0f0f0;">
+                      <th style="padding:6px; border:1px solid #ccc;">Zone</th>
+                      <th style="padding:6px; border:1px solid #ccc;">Actual (lm)</th>
+                      <th style="padding:6px; border:1px solid #ccc;">B0<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">B1<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">B2<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">B3<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">B4<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">B5<br>&gt;</th>
+                      <th style="padding:6px; border:1px solid #ccc;">Rating</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bug-b-tbody"></tbody>
+                </table>
+              </div>
+              
+              <!-- Uplight Table (IES TM-15 Table A-2) -->
+              <div style="margin:20px 0;">
+                <h4>Uplight Rating (U) - Table A-2</h4>
+                <table id="bug-u-table" style="width:100%; border-collapse:collapse; font-size:11px;">
+                  <thead>
+                    <tr style="background:#f0f0f0;">
+                      <th style="padding:6px; border:1px solid #ccc;">Zone</th>
+                      <th style="padding:6px; border:1px solid #ccc;">Actual (lm)</th>
+                      <th style="padding:6px; border:1px solid #ccc;">U0<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">U1<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">U2<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">U3<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">U4<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">U5<br>&gt;</th>
+                      <th style="padding:6px; border:1px solid #ccc;">Rating</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bug-u-tbody"></tbody>
+                </table>
+              </div>
+              
+              <!-- Glare Table (IES TM-15 Table A-3) -->
+              <div style="margin:20px 0;">
+                <h4>Glare Rating (G) - Table A-3</h4>
+                <table id="bug-g-table" style="width:100%; border-collapse:collapse; font-size:11px;">
+                  <thead>
+                    <tr style="background:#f0f0f0;">
+                      <th style="padding:6px; border:1px solid #ccc;">Zones</th>
+                      <th style="padding:6px; border:1px solid #ccc;">Actual (lm)</th>
+                      <th style="padding:6px; border:1px solid #ccc;">G0<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">G1<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">G2<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">G3<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">G4<br>≤</th>
+                      <th style="padding:6px; border:1px solid #ccc;">G5<br>&gt;</th>
+                      <th style="padding:6px; border:1px solid #ccc;">Rating</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bug-g-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Zonal Lumens Visual Diagram -->
+            <div id="zonal-lumens-section" style="display:none;">
+              <h3>Zonal Lumen Distribution</h3>
+              
+              <!-- Visual Diagram -->
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:30px; margin-bottom:30px;">
+                <div>
+                  <h4 style="text-align:center;">Side View (Elevation)</h4>
+                  <canvas id="zonal-diagram-side" width="400" height="400" style="width:100%; max-width:400px; border:1px solid #ddd; border-radius:5px; background:#fff;"></canvas>
+                  <p style="text-align:center; font-size:11px; margin-top:10px; color:#666;">
+                    Shows 10 LCS zones in cross-section<br>
+                    Forward (0-180°) left | Back (180-360°) right
+                  </p>
+                </div>
+                <div>
+                  <h4 style="text-align:center;">Distribution Breakdown</h4>
+                  <canvas id="zonal-bar-chart" width="400" height="400" style="width:100%; max-width:400px; border:1px solid #ddd; border-radius:5px; background:#fff;"></canvas>
+                  <p style="text-align:center; font-size:11px; margin-top:10px; color:#666;">
+                    Lumens per zone (FL, FM, FH, FVH, BL, BM, BH, BVH, UL, UH)
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Data Table -->
+              <div style="overflow-x:auto;">
+                <table id="lcs-table" style="width:100%; border-collapse:collapse; font-size:12px;">
+                  <thead>
+                    <tr style="background:#f0f0f0;">
+                      <th style="padding:8px; border:1px solid #ccc;">Zone</th>
+                      <th style="padding:8px; border:1px solid #ccc;">Description</th>
+                      <th style="padding:8px; border:1px solid #ccc;">Vertical Range</th>
+                      <th style="padding:8px; border:1px solid #ccc;">Horizontal Range</th>
+                      <th style="padding:8px; border:1px solid #ccc;">Lumens</th>
+                      <th style="padding:8px; border:1px solid #ccc;">% Lamp Lumens</th>
+                      <th style="padding:8px; border:1px solid #ccc;">% Luminaire Lumens</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lcs-table-body">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- IES Road Classification -->
+            <div id="road-classification-section" style="display:none; margin-top:20px;">
+              <h3>IES Road Classification (Lateral & Longitudinal)</h3>
+              
+              <!-- Visual Classification Diagram -->
+              <div style="margin-bottom:30px;">
+                <h4 style="text-align:center;">IESNA Type I-V Visual Classification</h4>
+                <canvas id="iesna-type-diagram" width="800" height="300" style="width:100%; max-width:800px; border:1px solid #ddd; border-radius:5px; background:#fff; display:block; margin:0 auto;"></canvas>
+                <p style="text-align:center; font-size:11px; margin-top:10px; color:#666;">
+                  Shows half-maximum candela traces for Type I through Type V<br>
+                  <strong>Your luminaire's classification is highlighted</strong>
+                </p>
+              </div>
+              
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                <div>
+                  <h4>Lateral Distribution (IES Type)</h4>
+                  <div id="ies-type-result" style="padding:15px; background:#e8f4fd; border-radius:5px; font-size:16px; font-weight:bold; text-align:center;">
+                    -
+                  </div>
+                  <p style="font-size:11px; margin-top:10px;" id="ies-type-description">-</p>
+                </div>
+                <div>
+                  <h4>Longitudinal Distribution</h4>
+                  <div id="longitudinal-result" style="padding:15px; background:#e8f4fd; border-radius:5px; font-size:16px; font-weight:bold; text-align:center;">
+                    -
+                  </div>
+                  <p style="font-size:11px; margin-top:10px;" id="longitudinal-description">-</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Metrics -->
+            <div id="lcs-metrics-section" style="display:none; margin-top:20px;">
+              <h3>Additional Photometric Metrics</h3>
+              <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                <tr>
+                  <td style="padding:8px; border:1px solid #ccc; font-weight:bold;">Luminaire Lumens</td>
+                  <td style="padding:8px; border:1px solid #ccc;" id="lcs-luminaire-lumens">-</td>
+                  <td style="padding:8px; border:1px solid #ccc; font-weight:bold;">Upward Waste Light Ratio (UWLR)</td>
+                  <td style="padding:8px; border:1px solid #ccc;" id="lcs-uwlr">-</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px; border:1px solid #ccc; font-weight:bold;">Downward Lumens</td>
+                  <td style="padding:8px; border:1px solid #ccc;" id="lcs-downward-lumens">-</td>
+                  <td style="padding:8px; border:1px solid #ccc; font-weight:bold;">Downward Efficiency</td>
+                  <td style="padding:8px; border:1px solid #ccc;" id="lcs-downward-eff">-</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px; border:1px solid #ccc; font-weight:bold;">Upward Lumens</td>
+                  <td style="padding:8px; border:1px solid #ccc;" id="lcs-upward-lumens">-</td>
+                  <td style="padding:8px; border:1px solid #ccc; font-weight:bold;">Max Candela < 90°</td>
+                  <td style="padding:8px; border:1px solid #ccc;" id="lcs-max-candela">-</td>
+                </tr>
+              </table>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Data Explorer Tab -->
+      <div id="DataExplorer" class="tabcontent" style="display:none;">
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>Raw Data Inspector</h3>
+              <p class="collapsible-card__subtitle">Examine parsed IES data structures</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <div id="data-inspector" style="font-family:monospace; font-size:12px; white-space:pre-wrap; background:#f5f5f5; padding:15px; border-radius:5px; max-height:600px; overflow:auto;">
+              No data loaded
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Grid Visualizer Tab -->
+      <div id="GridVisualizer" class="tabcontent" style="display:none;">
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>3D Photometric Solid</h3>
+              <p class="collapsible-card__subtitle">Interactive 3D intensity distribution visualization</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <div class="controls-row">
+              <label>
+                Tilt Angle (°):
+                <input type="number" id="3d-tilt" value="0" step="0.1" min="-90" max="90" style="width:80px; margin-left:10px;">
+              </label>
+              <label style="margin-left:20px;">
+                Scale Factor:
+                <input type="range" id="3d-scale" min="1" max="10" value="5" step="0.1" style="width:150px;">
+                <span id="3d-scale-value">5.0x</span>
+              </label>
+              <label style="margin-left:20px;">
+                Color Scheme:
+                <select id="3d-color-scheme">
+                  <option value="thermal" selected>Thermal</option>
+                  <option value="viridis">Viridis</option>
+                  <option value="spectral">Spectral</option>
+                  <option value="rainbow">Rainbow</option>
+                </select>
+              </label>
+              <label style="margin-left:20px;">
+                <input type="checkbox" id="3d-wireframe">
+                Wireframe
+              </label>
+              <label style="margin-left:20px;">
+                <input type="checkbox" id="3d-show-axes" checked>
+                Show Axes
+              </label>
+              <button id="generate-3d" class="action-button" style="margin-left:20px;">Generate 3D View</button>
+              <button id="reset-3d-camera" class="utility-button" style="margin-left:10px;">Reset Camera</button>
+              <button id="export-stl" class="action-button" style="margin-left:10px; background:#28a745;">Export STL for 3D Print</button>
+            </div>
+            <div id="grid-3d-container" style="width:100%; height:700px; background:#1a1a1a; border-radius:5px; position:relative;">
+              <canvas id="3d-canvas"></canvas>
+              <div id="3d-info" style="position:absolute; top:10px; left:10px; color:#fff; font-family:monospace; font-size:12px; background:rgba(0,0,0,0.7); padding:10px; border-radius:5px;">
+                Load an IES file and click "Generate 3D View"
+              </div>
+            </div>
+            <div id="3d-controls-help" style="margin-top:10px; padding:10px; background:#f5f5f5; border-radius:5px; font-size:11px;">
+              <strong>Controls:</strong> Left-click + drag = Rotate | Right-click + drag = Pan | Scroll = Zoom<br>
+              <strong>3D Printing:</strong> Click "Export STL" to download model for 3D printing. Scale in slicer software as needed.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Playground Tab -->
+      <div id="Playground" class="tabcontent" style="display:none;">
+        <section class="collapsible-card">
+          <header class="collapsible-card__header">
+            <div class="collapsible-card__title">
+              <h3>Testing Sandbox</h3>
+              <p class="collapsible-card__subtitle">Experiment with algorithms and visualizations</p>
+            </div>
+          </header>
+          <div class="collapsible-card__body">
+            <textarea id="playground-code" style="width:100%; height:300px; font-family:monospace; font-size:12px; padding:10px;">
+// Playground - Test your code here
+// Available: state, CandelaGrid, TiltedCandelaGrid
+
+console.log('Playground ready');
+            </textarea>
+            <button id="run-playground" class="action-button" style="margin-top:10px;">Run Code</button>
+            <div id="playground-output" style="margin-top:20px; padding:15px; background:#f5f5f5; border-radius:5px; font-family:monospace; font-size:12px; min-height:100px;">
+              Output will appear here...
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="js/dev.js"></script>
+</body>
+</html>

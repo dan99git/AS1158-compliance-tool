@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Comprehensive Methodology for DGIP, LIL, and UWLR in AS/NZS 1158.3.1:2020</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      max-width: 900px;
+    }
+    h1, h2, h3, h4 {
+      color: #003366;
+    }
+    .section {
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Comprehensive Methodology for DGIP, LIL, and UWLR in AS/NZS 1158.3.1:2020</h1>
+
+  <div class="section">
+    <h2>1. Introduction</h2>
+    <p>
+      Outdoor lighting assessments for applications such as local roads, LATMs, roundabouts, and car parks require evaluation of three key parameters:
+    </p>
+    <ul>
+      <li><strong>Discomfort Glare Index (DGIP):</strong> Quantifies the discomfort caused by glare, based on both the brightness and the apparent (projected) size of the luminaire's luminous surface.</li>
+      <li><strong>Luminous Intensity Limitation (LIL):</strong> Ensures that the luminous intensity at near-horizontal viewing angles does not exceed safe levels.</li>
+      <li><strong>Upward Waste Light Ratio (UWLR):</strong> Measures the proportion of total light that is emitted upward, contributing to light pollution and sky glow.</li>
+    </ul>
+    <p>
+      These parameters are derived from photometric data (typically extracted from IES files) and require careful adjustment for tilt angles, observer positions, and luminous intensity distributions.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>2. Photometric Data and Observer Angles</h2>
+    <h3>2.1 Photometric Data Source: IES Files</h3>
+    <p>
+      An IES photometric file typically contains:
+    </p>
+    <ul>
+      <li>Candela values (cd) measured at various vertical angles (from the downward vertical to horizontal and beyond).</li>
+      <li>Azimuthal distribution data showing how intensity varies in different horizontal directions.</li>
+      <li>Total luminous flux (in lumens, lm) of the luminaire.</li>
+    </ul>
+    <p>
+      Since glare assessments rely on what an observer sees, the vertical angles in the IES file are mapped to the observer's line of sight.
+    </p>
+    <h3>2.2 The 65°–85° Observer Range</h3>
+    <p>
+      AS/NZS 1158.3.1:2020 specifies that discomfort glare should be assessed for observer elevations from 65° to 85° from the downward vertical. This range is chosen because it represents the critical region where the luminaire's brightness is most likely to cause discomfort for road users and pedestrians.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>3. Discomfort Glare Index (DGIP) Calculation</h2>
+    <h3>3.1 DGIP Formula</h3>
+    <p>
+      The Discomfort Glare Index is calculated by combining both the luminous intensity and the apparent (projected) luminous area of the luminaire:
+    </p>
+    <p style="text-align: center; font-weight: bold;">
+      DGIP = I / √(A<sub>L</sub>)
+    </p>
+    <p>
+      Where:
+    </p>
+    <ul>
+      <li><strong>I</strong> is the luminous intensity (cd) measured at the observer's effective angle.</li>
+      <li><strong>A<sub>L</sub></strong> is the projected luminous area (m<sup>2</sup>) of the light-emitting surface.</li>
+    </ul>
+    <h3>3.2 Luminous Area (A<sub>L</sub>)</h3>
+    <p>
+      The luminous area is the apparent area of the luminous parts as seen from the observer's position. It is given by:
+    </p>
+    <p style="text-align: center; font-weight: bold;">
+      A<sub>L</sub> = L<sub>R</sub> × L<sub>P</sub> × cos(ϕ)
+    </p>
+    <p>
+      Where:
+    </p>
+    <ul>
+      <li><strong>L<sub>R</sub></strong> is the length of the luminous surface perpendicular to the road.</li>
+      <li><strong>L<sub>P</sub></strong> is the length of the luminous surface parallel to the road.</li>
+      <li><strong>ϕ</strong> is the angle between the observer's line of sight and the luminaire's normal (the perpendicular to its luminous surface). In many cases, the measurement angle (within the 65°–85° range) is used as a proxy for ϕ. If the luminaire is mounted horizontally (with its luminous surface facing downward), then the effective ϕ may be calculated as the difference between 90° and the observer angle.</li>
+    </ul>
+    <h3>3.3 Effect of Tilt on DGIP Calculation</h3>
+    <p>
+      When the luminaire is tilted, the effective observer angle is altered. For instance, if the ideal measurement is at 75° from the downward vertical but the luminaire is tilted upward by 10°, the effective observer angle becomes:
+    </p>
+    <p style="text-align: center; font-weight: bold;">
+      Adjusted Angle = Original Angle − Tilt (θ)
+    </p>
+    <p>
+      This shift affects both the measured intensity and the cosine adjustment in the luminous area calculation. The projected area must be recalculated using the new effective angle, ensuring that the apparent area is correctly determined.
+    </p>
+    <h3>3.4 Determining DGIP Compliance</h3>
+    <p>
+      Once DGIP values are computed across the range of effective observer angles, the maximum value (DGIP<sub>max</sub>) is identified. This maximum is compared with the regulatory limit (e.g. DGIP<sub>max</sub> ≤ 50,000 for a luminaire mounted at 6 m). A luminaire is compliant if its DGIP does not exceed the prescribed limit.
+    </p>
+    <h3>Example Calculation for DGIP</h3>
+    <p>
+      Assume the following:
+    </p>
+    <ul>
+      <li>The maximum measured luminous intensity I = 450 cd at an effective observer angle of 75° (or 65° if a tilt of 10° is applied).</li>
+      <li>L<sub>P</sub> = 0.15 m and L<sub>R</sub> = 0.10 m.</li>
+      <li>The cosine adjustment uses the measurement angle (e.g. cos(75°) ≈ 0.2588).</li>
+    </ul>
+    <p>
+      Then the projected luminous area is:
+    </p>
+    <p style="text-align: center;">
+      A<sub>L</sub> = 0.10 × 0.15 × cos(75°) ≈ 0.003882 m<sup>2</sup>
+    </p>
+    <p>
+      And the DGIP is:
+    </p>
+    <p style="text-align: center;">
+      DGIP = 450 / √(0.003882) ≈ 7222
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>4. Luminous Intensity Limitation (LIL) Calculation</h2>
+    <h3>4.1 Purpose and Critical Range</h3>
+    <p>
+      The Luminous Intensity Limitation ensures that the brightness at near-horizontal angles does not exceed safe levels. Measurements are typically taken at angles between 80° and just below 90° from the downward vertical, as well as at 90°. When a luminaire is tilted, these measurement angles are reduced by the tilt value.
+    </p>
+    <h3>4.2 Expression Methods for Luminous Intensity</h3>
+    <p>
+      There are two ways to express the intensity limits:
+    </p>
+    <ul>
+      <li><strong>Absolute Candelas (cd):</strong> For luminaires with lower luminous flux (up to 4000 lm), fixed limits may be used (e.g. 720 cd for 80°–<90° and 300 cd at 90°).</li>
+      <li><strong>Scaled Values (cd per 1000 lm):</strong> For luminaires with higher luminous flux (greater than 4000 lm), the limits are proportional to the luminaire's output. For example:
+        <ul>
+          <li>Maximum intensity between 80° and <90°: 180 cd per 1000 lm.</li>
+          <li>Maximum intensity at 90°: 80 cd per 1000 lm.</li>
+        </ul>
+      </li>
+    </ul>
+    <h3>4.3 Compliance Check</h3>
+    <p>
+      The measured intensity at the effective near-horizontal angles (after adjusting for any tilt) is compared to the prescribed limits. If the measured intensity is lower than or equal to the allowable value, the luminaire meets the LIL requirements.
+    </p>
+    <h3>Example Calculation for LIL</h3>
+    <p>
+      Consider a luminaire with a total luminous flux Φ = 5000 lm:
+    </p>
+    <ul>
+      <li>For the 80°–<90° range, the limit is 180 × (Φ/1000) = 900 cd.</li>
+      <li>At 90° (or its adjusted equivalent), the limit is 80 × (Φ/1000) = 400 cd.</li>
+    </ul>
+    <p>
+      If the measured intensities are below these values, the luminaire is compliant with the LIL requirements.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>5. Upward Waste Light Ratio (UWLR) Calculation</h2>
+    <h3>5.1 Purpose of UWLR</h3>
+    <p>
+      The UWLR is used to control light pollution by limiting the amount of light emitted above the horizontal. This upward-emitted light contributes to sky glow and reduces overall lighting efficiency.
+    </p>
+    <h3>5.2 UWLR Formula</h3>
+    <p style="text-align: center; font-weight: bold;">
+      UWLR = (Φ<sub>up</sub> / Φ<sub>total</sub>) × 100%
+    </p>
+    <p>
+      Where:
+    </p>
+    <ul>
+      <li><strong>Φ<sub>up</sub></strong> is the upward-emitted luminous flux (lm).</li>
+      <li><strong>Φ<sub>total</sub></strong> is the total luminous flux of the luminaire (lm).</li>
+    </ul>
+    <h3>5.3 Regulatory Limits and Example</h3>
+    <p>
+      According to AS/NZS 1158.3.1:2020:
+    </p>
+    <ul>
+      <li>For SSL luminaires on local roads (e.g. subcategories PR, PP, PC), the UWLR must be ≤ 1%.</li>
+      <li>For public spaces (e.g. subcategories PA, PE), the UWLR is typically limited to ≤ 3% (or higher for non-SSL).</li>
+    </ul>
+    <p>
+      <strong>Example:</strong> If a luminaire has a total luminous flux of 10,000 lm and an upward flux of 200 lm:
+    </p>
+    <p style="text-align: center;">
+      UWLR = (200 / 10,000) × 100% = 2%
+    </p>
+    <p>
+      For an SSL luminaire on a local road (where the limit is 1%), this value would indicate non-compliance.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>6. Detailed Considerations and Nuances</h2>
+    <h3>6.1 Impact of Tilt on Observer Angles</h3>
+    <p>
+      When a luminaire is tilted, the observer angles are effectively reduced by the tilt value. For example, if the standard observer angle is 75° and the luminaire is tilted upward by 10°, the effective observer angle becomes 65°. This shift is applied both to the intensity measurement and to the cosine adjustment in the luminous area calculation.
+    </p>
+    <h3>6.2 Determining the Appropriate Cosine Factor</h3>
+    <p>
+      The cosine factor accounts for the reduction in apparent area when viewed at an angle. Its accurate application depends on knowing the angle between the observer's line of sight and the luminaire's normal. For a perfectly horizontal luminous surface, the normal is 90° from the downward vertical, and the effective angle used in the cosine may be computed as (90° – observer angle). With tilt, it is essential to recalculate this angle.
+    </p>
+    <h3>6.3 Absolute vs. Scaled Intensity in LIL</h3>
+    <p>
+      Luminaires with lower luminous flux are compared against fixed (absolute) candela limits, whereas luminaires with higher outputs are evaluated using limits that are proportional to their total output (expressed as cd per 1000 lm). This distinction helps to ensure that higher-output luminaires are not unduly penalised while still maintaining safety.
+    </p>
+    <h3>6.4 Interpreting IES Data</h3>
+    <p>
+      IES files provide intensity data at fixed angular intervals. When the desired effective observer angle does not exactly match one of these intervals (especially after tilt adjustments), interpolation or an appropriate rounding method may be necessary to obtain accurate values.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>7. Summary</h2>
+    <h3>DGIP Calculation</h3>
+    <p>
+      <strong>Steps:</strong>
+      <br>
+      1. Determine the luminous intensity (I) at the effective observer angle (within the 65°–85° range, adjusted for tilt).<br>
+      2. Calculate the projected luminous area (A<sub>L</sub>) using the formula:
+      <br>
+      A<sub>L</sub> = L<sub>R</sub> × L<sub>P</sub> × cos(ϕ)
+      <br>
+      3. Compute DGIP as:
+      <br>
+      DGIP = I / √(A<sub>L</sub>)
+    </p>
+    <p>
+      The maximum DGIP must be below the regulatory limit (for example, DGIP<sub>max</sub> ≤ 50,000 for a luminaire mounted at 6 m).
+    </p>
+    <h3>LIL Calculation</h3>
+    <p>
+      <strong>Steps:</strong>
+      <br>
+      1. Measure the luminous intensity at near-horizontal angles (80°–90°), adjusting for any tilt.<br>
+      2. Compare these values against fixed limits (for luminaires ≤ 4000 lm) or scaled limits (for luminaires > 4000 lm), such as:<br>
+      - 720 cd (or 300 cd at 90°) for low-output sources<br>
+      - 180 cd per 1000 lm (or 80 cd per 1000 lm at 90°) for higher-output sources
+    </p>
+    <h3>UWLR Calculation</h3>
+    <p>
+      <strong>Steps:</strong>
+      <br>
+      1. Determine the upward-emitted luminous flux (Φ<sub>up</sub>) and the total luminous flux (Φ<sub>total</sub>).<br>
+      2. Calculate the UWLR as:
+      <br>
+      UWLR = (Φ<sub>up</sub> / Φ<sub>total</sub>) × 100%
+      <br>
+      3. Ensure the UWLR is below the prescribed limit (e.g. ≤ 1% for SSL on local roads, or ≤ 3% for public spaces).
+    </p>
+    <h3>Tilt Adjustments</h3>
+    <p>
+      When a luminaire is tilted, the effective observer angle is given by:
+      <br>
+      Adjusted Angle = Original Angle − Tilt (θ)
+      <br>
+      This adjustment must be applied to both the DGIP and LIL calculations, and the cosine factor in the luminous area calculation must be recalculated accordingly.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Conclusion</h2>
+    <p>
+      By following these step-by-step formulas and considering the detailed nuances—such as the impact of tilt, the distinction between absolute and scaled intensity values, and the proper interpretation of photometric data—lighting designers, engineers, and compliance assessors can accurately evaluate SSL luminaires in accordance with AS/NZS 1158.3.1:2020. This ensures that the installed luminaires provide adequate illumination while minimizing discomfort glare and limiting wasted upward light.
+    </p>
+  </div>
+</body>
+</html> 

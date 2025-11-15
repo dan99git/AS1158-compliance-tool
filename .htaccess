@@ -1,0 +1,49 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect server.js and package.json
+<FilesMatch "(server\.js|package(-lock)?\.json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect the stored_files directory from direct access
+<IfModule mod_rewrite.c>
+    RewriteRule ^stored_files/ - [F,L]
+</IfModule>
+
+# Rewrite API requests to the PHP handler
+RewriteRule ^api/files$ api.php [L]
+RewriteRule ^api/file/(.*)$ api.php [L]
+RewriteRule ^api/file$ api.php [L]
+
+# Set default index file
+DirectoryIndex index.html
+
+# Prevent directory listing
+Options -Indexes
+
+# Add security headers
+<IfModule mod_headers.c>
+    # Prevent browsers from detecting the mimetype if not sent in the Content-Type header
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Prevent embedding in iframes on other domains
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Enable the XSS filter built into modern web browsers
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Disable caching for API responses
+    <FilesMatch "api\.php$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,2342 @@
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  min-height: 100%;
+  height: auto !important;
+  overflow-y: auto !important;
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #eee;
+}
+
+.header-flex-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Changed from space-between */
+  gap: 20px; /* Keep gap for spacing between buttons and logo */
+  min-height: 48px;
+}
+
+h1 {
+  font-size: 2.2em;
+  margin-top: 0; /* Eliminated top margin for true top justification */
+  margin-bottom: 5px; /* Kept small margin between h1 and h2 */
+  color: #333;
+}
+
+body.dark-mode h1 {
+  color: #eee;
+}
+
+h2.subtitle {
+  font-size: 1.4em;
+  font-weight: normal;
+  margin-top: 0;
+  margin-bottom: 5px; /* Significantly reduced bottom margin to eliminate space before tabs */
+  color: #555;
+}
+
+body.dark-mode h2.subtitle {
+  color: #ccc;
+}
+
+body.dark-mode h2.subtitle {
+  color: #bbb;
+}
+
+/* Button styling - Enhanced dark mode support */
+button {
+  background-color: #f8f9fa;
+  color: #333;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+body.dark-mode button {
+  background-color: #495057 !important;
+  color: #eee !important;
+  border-color: #6c757d !important;
+}
+
+body.dark-mode button:hover {
+  background-color: #6c757d !important;
+  border-color: #adb5bd !important;
+}
+
+body.dark-mode button:focus {
+  outline: 2px solid #64B5F6 !important;
+  outline-offset: -2px !important;
+}
+
+/* Utility Row - contains buttons and logo */
+.utility-row {
+  display: flex;
+  justify-content: flex-end; /* Align everything to the right */
+  align-items: flex-start; /* Top-justify the content */
+  margin-bottom: -10px; /* Negative margin to pull content up */
+}
+
+/* Utility Buttons */
+.utility-buttons {
+  display: flex;
+  align-items: flex-start; /* Top-justify the buttons */
+  gap: 10px;
+}
+
+.utility-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  font-size: 13px;
+  line-height: 1.1;
+  min-height: 34px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background-color: #f8f9fa;
+  color: #333;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.utility-button:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+body.dark-mode .utility-button {
+  background-color: #495057 !important;
+  color: #eee !important;
+  border-color: #6c757d !important;
+}
+
+body.dark-mode .utility-button:hover {
+  background-color: #6c757d !important;
+  border-color: #adb5bd !important;
+}
+
+/* IES Viewer controls: spacing + shape (no color changes) */
+#form-buttons {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+#form-buttons .action-button,
+#form-buttons .file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  font-size: 13px;
+  line-height: 1.1;
+  min-height: 34px;
+  border-radius: 4px;
+  border-width: 1px;
+  cursor: pointer;
+  background-color: #f8f9fa;
+  color: #333;
+  border-color: #ccc;
+  transition: all 0.2s ease;
+}
+
+#form-buttons .file-label:hover,
+#form-buttons .file-label:focus {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+  color: #111;
+}
+
+body.dark-mode #form-buttons .file-label {
+  background-color: #495057 !important;
+  color: #eee !important;
+  border-color: #6c757d !important;
+}
+
+body.dark-mode #form-buttons .file-label:hover,
+body.dark-mode #form-buttons .file-label:focus {
+  background-color: #6c757d !important;
+  border-color: #adb5bd !important;
+}
+
+#form-buttons select,
+#form-buttons input[type="text"],
+#form-buttons .tilt-angle-input {
+  height: 34px; /* match buttons */
+}
+
+/* Visually hide native file input; label acts as button */
+#file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+/* Style for LLD estimation note */
+#lld-note {
+  display: none; /* Initially hidden, shown by JS */
+  margin-top: 10px; 
+  font-size: 10px; 
+  font-style: italic; 
+}
+
+/* Ensure note is visible when printing */
+@media print {
+  #lld-note {
+    display: block !important; 
+  }
+}
+
+/* Main Tab Navigation */
+.tab {
+  display: flex;
+  border-bottom: 1px solid #ccc;
+  margin: 0; /* Removed margin completely */
+}
+.tab button {
+  flex: 1;
+  background-color: #eee;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.tab button:hover {
+  background-color: #ddd;
+}
+.tab button.active {
+  background-color: #ccc;
+  font-weight: bold;
+}
+
+body.dark-mode .tab {
+  border-bottom-color: #555;
+}
+
+body.dark-mode .tab button {
+  background-color: #444;
+  color: #eee;
+}
+
+body.dark-mode .tab button:hover {
+  background-color: #555;
+}
+
+body.dark-mode .tab button.active {
+  background-color: #666;
+}
+
+/* Main Tab Content */
+.tabcontent {
+  display: none;
+  animation: fadeIn 0.3s;
+}
+.tabcontent.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Nested Tabs for Methodology */
+.nested-tabs {
+  display: flex;
+  border-bottom: 1px solid #aaa;
+  margin: 10px 0;
+}
+.nested-tabs button {
+  flex: 1;
+  background-color: #ddd;
+  border: none;
+  padding: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.nested-tabs button:hover {
+  background-color: #ccc;
+}
+.nested-tabs button.active {
+  background-color: #bbb;
+  font-weight: bold;
+}
+
+body.dark-mode .nested-tabs {
+  border-bottom-color: #555;
+}
+
+body.dark-mode .nested-tabs button {
+  background-color: #444;
+  color: #eee;
+  border: 1px solid transparent;
+}
+
+body.dark-mode .nested-tabs button:hover {
+  background-color: #555;
+}
+
+body.dark-mode .nested-tabs button.active {
+  background-color: #2a2a2a;
+  border: 1px solid #64B5F6;
+  border-bottom: none;
+  color: #64B5F6;
+}
+.nested-tab-content {
+  border: 1px solid #aaa;
+  border-top: none;
+  background-color: #fff;
+  margin-top: -1px;
+}
+
+.nested-tabcontent {
+  display: none;
+  animation: fadeIn 0.3s;
+  padding: 20px;
+  background-color: #fff;
+}
+
+.nested-tabcontent.active {
+  display: block !important;
+}
+
+body.dark-mode .nested-tab-content,
+body.dark-mode .nested-tabcontent {
+  background-color: #333;
+}
+
+/* Methodology and info box styles moved to methodology.css */
+/* (All .methodology-intro, .info-box, .formula-box, .calculation-box, .tilt-adjustment-box, .compliance-box, .intensity-limits-box, .calculation-example, .tilt-note, .limits-box, .section-divider, .steps, .image-container, .image-caption, .example-box, and their dark mode variants have been removed from here) */
+
+/* Adjust heading sizes in DGIP methodology */
+#MethodDGIP h1 {
+  font-size: 1.8em;
+  margin-top: 0;
+}
+
+#MethodDGIP h2 {
+  font-size: 1.4em;
+  margin-top: 1.5em;
+}
+
+#MethodDGIP h3 {
+  font-size: 1.2em;
+  margin-top: 1.2em;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 70%;
+  max-width: 800px;
+  max-height: 80vh;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  overflow-y: auto;
+}
+
+body.dark-mode .modal-content {
+  background-color: #333;
+  color: #eee;
+  border-color: #555;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.close-modal {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-modal:hover {
+  color: #000;
+}
+
+body.dark-mode .close-modal {
+  color: #ccc;
+}
+
+body.dark-mode .close-modal:hover {
+  color: #fff;
+}
+
+/* Modal Body Styling */
+.modal-body {
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.modal-body h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.modal-body h4 {
+  margin-top: 15px;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.modal-body p {
+  margin-bottom: 12px;
+}
+
+.modal-body ul {
+  margin-bottom: 15px;
+}
+
+.modal-body li {
+  margin-bottom: 5px;
+}
+
+body.dark-mode .modal-body h3 {
+  color: #ddd;
+}
+
+body.dark-mode .modal-body h4 {
+  color: #ccc;
+}
+
+/* Methodology Content Boxes */
+.formula-box,
+.calculation-box,
+.tilt-adjustment-box,
+.compliance-box,
+.intensity-limits-box,
+.calculation-example,
+.tilt-note,
+.limits-box {
+  background: #fff;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+body.dark-mode .formula-box,
+body.dark-mode .calculation-box,
+body.dark-mode .tilt-adjustment-box,
+body.dark-mode .compliance-box,
+body.dark-mode .intensity-limits-box,
+body.dark-mode .calculation-example,
+body.dark-mode .tilt-note,
+body.dark-mode .limits-box {
+  background: #2a2a2a;
+  border-color: #444;
+}
+
+/* Box Headers */
+.formula-box h4,
+.calculation-box h4,
+.tilt-adjustment-box h4,
+.compliance-box h4,
+.intensity-limits-box h4,
+.calculation-example h4,
+.tilt-note h4,
+.limits-box h4 {
+  color: #1976D2;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+body.dark-mode .formula-box h4,
+body.dark-mode .calculation-box h4,
+body.dark-mode .tilt-adjustment-box h4,
+body.dark-mode .compliance-box h4,
+body.dark-mode .intensity-limits-box h4,
+body.dark-mode .calculation-example h4,
+body.dark-mode .tilt-note h4,
+body.dark-mode .limits-box h4 {
+  color: #64B5F6;
+}
+
+/* Mathematical Equations */
+.formula-box p[style*="text-align: center"],
+.calculation-box p[style*="text-align: center"],
+.tilt-adjustment-box p[style*="text-align: center"],
+.calculation-example p[style*="text-align: center"] {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  margin: 15px 0;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+body.dark-mode .formula-box p[style*="text-align: center"],
+body.dark-mode .calculation-box p[style*="text-align: center"],
+body.dark-mode .tilt-adjustment-box p[style*="text-align: center"],
+body.dark-mode .calculation-example p[style*="text-align: center"] {
+  background: #1a1a1a;
+}
+
+/* Lists in Methodology */
+.methodology-intro ul,
+.formula-box ul,
+.calculation-box ul,
+.intensity-limits-box ul,
+.limits-box ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.methodology-intro li,
+.formula-box li,
+.calculation-box li,
+.intensity-limits-box li,
+.limits-box li {
+  margin-bottom: 8px;
+}
+
+body.dark-mode ul li {
+  color: #eee;
+}
+
+body.dark-mode ul li::marker {
+  color: #64B5F6;
+}
+
+/* Subscripts and Superscripts */
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup {
+  top: -0.5em;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+body.dark-mode sub,
+body.dark-mode sup {
+  color: #64B5F6;
+}
+
+/* Form and Data Display */
+#luminaire-data form {
+  margin-bottom: 20px;
+}
+
+/* Row and Column Layout for Luminaire Data */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -3px; /* Reduced negative margin */
+}
+
+.column {
+  flex: 0 0 20%; /* Five columns per row instead of four */
+  padding: 3px; /* Reduced padding */
+  box-sizing: border-box;
+}
+
+/* For mobile */
+@media (max-width: 768px) {
+  .column {
+    flex: 0 0 33.33%; /* Three columns per row on smaller screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .column {
+    flex: 0 0 50%; /* Two columns per row on very small screens */
+  }
+}
+
+.section-header {
+  font-weight: bold;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #eee;
+  color: #2c3e50;
+  grid-column: 1 / -1;
+  font-size: 14px;
+}
+
+body.dark-mode .section-header {
+  color: #eee;
+  border-bottom-color: #555;
+}
+
+.field-container {
+  margin-bottom: 8px; /* Reduced margin */
+}
+
+.field-label {
+  font-size: 14px; /* Increased for better readability on IES viewer page */
+  color: #555;
+  margin-bottom: 2px; /* Reduced margin */
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.dark-mode .field-label {
+  color: #ccc;
+}
+
+.field-input {
+  width: 100%;
+  padding: 4px; /* Reduced padding */
+  border: 1px solid #ddd;
+  border-radius: 3px; /* Smaller border radius */
+  font-size: 15px; /* Increased for better readability on IES viewer page */
+  box-sizing: border-box;
+  height: 28px; /* Increased to accommodate larger font */
+}
+
+body.dark-mode .field-input {
+  background-color: #444;
+  border-color: #666;
+  color: #eee;
+}
+
+.field-name {
+  color: #e67e22;
+  font-weight: 500;
+}
+
+body.dark-mode .field-name {
+  color: #f39c12;
+}
+
+.keywords-section, .luminaire-section {
+  margin-bottom: 15px;
+}
+
+/* Legacy styles for backward compatibility */
+.data-column {
+  flex: 1;
+  min-width: 300px;
+  padding: 10px;
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+body.dark-mode .data-column {
+  background-color: #444;
+  border-color: #666;
+}
+
+.data-column label {
+  display: block;
+  margin-bottom: 8px;
+}
+.editable-input {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+body.dark-mode .editable-input,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode select {
+  background-color: #444;
+  color: #eee;
+  border-color: #666;
+}
+
+body.dark-mode .editable-input:focus,
+body.dark-mode input[type="text"]:focus,
+body.dark-mode input[type="number"]:focus,
+body.dark-mode select:focus {
+  border-color: #64B5F6;
+  box-shadow: 0 0 5px rgba(100, 181, 246, 0.5);
+  background-color: #3a3a3a;
+  outline: none;
+}
+
+/* Improve dropdown styling in tables */
+body.dark-mode .table-select,
+body.dark-mode .criteria-select {
+  color: #eee;
+  background-color: #444;
+  border-color: #555;
+}
+
+body.dark-mode .table-select:hover,
+body.dark-mode .criteria-select:hover {
+  background-color: #3a3a3a;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+th {
+  background-color: #f2f2f2;
+}
+body.dark-mode th {
+  background-color: #444;
+  color: #eee;
+  border-color: #555;
+}
+tr:nth-child(even) {
+  background-color: #f5f7fa;
+}
+body.dark-mode tr:nth-child(even) {
+  background-color: #3a3a3a;
+}
+body.dark-mode tr:nth-child(odd) {
+  background-color: #333;
+  border-color: #555;
+  color: #eee;
+}
+
+/* Table cell styling for IES data */
+body.dark-mode .value-cell,
+body.dark-mode .ies-data-table .value-cell {
+  background-color: #3a3a3a !important;
+  border-color: #555 !important;
+  color: #eee !important;
+}
+
+body.dark-mode .label-cell {
+  color: #ccc !important;
+  background-color: #333 !important;
+}
+
+/* Fix for white backgrounds in IES File Controls - Enhanced */
+body.dark-mode input,
+body.dark-mode select {
+  background-color: #444 !important;
+  color: #eee !important;
+  border-color: #555 !important;
+}
+
+/* Enhanced table styling for dark mode */
+body.dark-mode table {
+  background-color: #2a2a2a !important;
+  border-color: #555 !important;
+}
+
+body.dark-mode table td {
+  background-color: #333 !important;
+  color: #eee !important;
+  border-color: #555 !important;
+}
+
+body.dark-mode table th {
+  background-color: #444 !important;
+  color: #eee !important;
+  border-color: #555 !important;
+}
+
+/* Additional fixes for IES File Controls table cells */
+body.dark-mode .ies-data-table td {
+  background-color: #333; /* Added a valid color value */
+}
+
+body.dark-mode .ies-data-table tr:nth-child(even) td {
+  background-color: #3a3a3a !important;
+}
+
+body.dark-mode .ies-data-table tr:nth-child(odd) td {
+  background-color: #333 !important;
+}
+
+/* Fix for dropdown menus and input fields - Universal dark mode styling */
+body.dark-mode select,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode input[type="file"],
+body.dark-mode textarea {
+  background-color: #444 !important;
+  color: #eee !important;
+  border: 1px solid #555 !important;
+}
+
+/* Dropdown option styling in dark mode */
+body.dark-mode select option {
+  background-color: #444 !important;
+  color: #eee !important;
+}
+
+/* Specific dropdown fixes for better visibility */
+body.dark-mode select:focus,
+body.dark-mode input:focus {
+  outline: 2px solid #64B5F6 !important;
+  outline-offset: -2px !important;
+}
+
+/* Hover states for better UX */
+body.dark-mode select:hover,
+body.dark-mode input:hover {
+  background-color: #555 !important;
+  border-color: #666 !important;
+}
+
+/* Fix for white backgrounds in specific elements */
+body.dark-mode #ies-test,
+body.dark-mode #ies-testlab,
+body.dark-mode #ies-testdate,
+body.dark-mode #ies-issuedate,
+body.dark-mode #ies-nearfield,
+body.dark-mode #ies-lampposition,
+body.dark-mode #ies-other,
+body.dark-mode #ies-manufac,
+body.dark-mode #ies-lamp,
+body.dark-mode #ies-num-lamps,
+body.dark-mode #ies-lumens-per-lamp,
+body.dark-mode #ies-candela-multiplier,
+body.dark-mode #ies-num-vertical-angles,
+body.dark-mode #ies-num-horizontal-angles,
+body.dark-mode #ies-photometric-type,
+body.dark-mode #ies-units-type,
+body.dark-mode #ies-width-lp,
+body.dark-mode #ies-length-lr,
+body.dark-mode #ies-height,
+body.dark-mode #ies-ballast-factor,
+body.dark-mode #ies-input-watts {
+  background-color: #3a3a3a !important;
+  color: #eee !important;
+}
+
+/* Fix for candela table in dark mode */
+body.dark-mode #candela-table {
+  color: #eee !important;
+  border-collapse: collapse !important;
+}
+
+/* Override the general table row styles for the candela table */
+body.dark-mode #candela-table tr:nth-child(even),
+body.dark-mode #candela-table tr:nth-child(odd) {
+  background-color: transparent !important;
+}
+
+/* Preserve the original alternating row colors for the candela table */
+body.dark-mode #candela-table tr:nth-child(even) {
+  background-color: #3a3a3a !important;
+}
+
+body.dark-mode #candela-table tr:nth-child(odd) {
+  background-color: #333 !important;
+}
+
+/* Ensure the candela table cells have proper text color */
+body.dark-mode #candela-table td {
+  color: #eee !important;
+  border-color: #555 !important;
+}
+
+/* GREEN BAND: Fix for special highlighting classes - MUST come after general td rules */
+body.dark-mode #candela-table td.angle-range-dgip,
+body.dark-mode #candela-table .angle-range-dgip {
+  background-color: #004d00 !important;
+  color: #eee !important;
+}
+
+/* Light mode green band */
+#candela-table td.angle-range-dgip,
+#candela-table .angle-range-dgip {
+  background-color: lightgreen !important;
+  color: #000 !important;
+}
+
+/* LLI band (80-90 degrees) */
+#candela-table td.angle-range-lli,
+#candela-table .angle-range-lli {
+  background-color: #ffd9a6 !important;
+  color: #000 !important;
+}
+
+body.dark-mode #candela-table td.angle-range-lli,
+body.dark-mode #candela-table .angle-range-lli {
+  background-color: #8a4b00 !important;
+  color: #fff5e6 !important;
+}
+
+/* Ensure the candela table headers have proper styling */
+body.dark-mode #candela-table th {
+  color: #eee !important;
+  background-color: #444 !important;
+  border-color: #555 !important;
+}
+
+/* GREEN BAND HEADERS: Specific rule for row headers in the 65-85 range */
+#candela-table th.angle-range-dgip {
+  background-color: lightgreen !important;
+  color: #000 !important;
+}
+
+body.dark-mode #candela-table th.angle-range-dgip {
+  background-color: #004d00 !important;
+  color: #eee !important;
+}
+
+body.dark-mode #candela-table .imax-value {
+  background-color: #3d5066 !important;
+  color: #eee !important;
+}
+
+body.dark-mode #candela-table .global-imax {
+  background-color: #4d6076 !important;
+  color: #eee !important;
+}
+
+/* Fix for compliance table cells */
+body.dark-mode .compliance-table td {
+  background-color: #333 !important;
+}
+
+body.dark-mode .compliance-table th {
+  background-color: #444 !important;
+  color: #eee !important;
+}
+
+/* Fix for DGI Value, Maximum Allowed DGI, and Compliance Status cells */
+body.dark-mode #dgip-value,
+body.dark-mode #dgip-max,
+body.dark-mode #dgip-status,
+body.dark-mode #lli-80-90-allowed,
+body.dark-mode #lli-80-90-observed,
+body.dark-mode #lli-80-90-status,
+body.dark-mode #lli-90-allowed,
+body.dark-mode #lli-90-observed,
+body.dark-mode #lli-90-status,
+body.dark-mode #lli-status,
+body.dark-mode #uwlr-value,
+body.dark-mode #uwlr-max,
+body.dark-mode #uwlr-status,
+body.dark-mode #dgip-lr,
+body.dark-mode #dgip-lp,
+body.dark-mode #dgip-la,
+body.dark-mode #dgip-imax,
+body.dark-mode #dgip-max-c-angle,
+body.dark-mode #dgip-max-g-angle,
+body.dark-mode #dgip-max-intensity,
+body.dark-mode #dgip-max-projected-area {
+  background-color: #333 !important;
+  color: #eee !important;
+}
+
+/* DGIP Validation Styles */
+.dgip-validation-summary {
+  background: #e8f4fd;
+  border: 1px solid #bee5eb;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+body.dark-mode .dgip-validation-summary {
+  background: #2a3f47;
+  border-color: #3e5963;
+}
+
+#dgip-validation-summary h4 {
+  margin: 0 0 10px 0;
+  color: #0c5460;
+}
+
+body.dark-mode #dgip-validation-summary h4 {
+  color: #7cc7d0;
+}
+
+/* Table validation status styling */
+.calculation-table td {
+  position: relative;
+}
+
+.calculation-table .validation-valid {
+  background-color: #d4f6d4 !important;
+  color: #155724;
+  font-weight: bold;
+}
+
+.calculation-table .validation-excluded {
+  background-color: #f8f9fa !important;
+  color: #6c757d;
+  font-style: italic;
+}
+
+body.dark-mode .calculation-table .validation-valid {
+  background-color: #2d5a2d !important;
+  color: #a3d9a3;
+}
+
+body.dark-mode .calculation-table .validation-excluded {
+  background-color: #2e2e2e !important;
+  color: #999;
+}
+
+/* Fix for angle range cells */
+body.dark-mode .angle-range {
+  background-color: #333 !important;
+  color: #eee !important;
+}
+
+/* Candela Table Container */
+.scroll-container {
+  overflow-x: auto;
+  width: 100%;
+  margin-bottom: 20px;
+  max-width: 100%;
+  display: block;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+/* Make candela table fit to container width */
+#candela-table-container {
+  overflow-x: visible;
+}
+
+#candela-table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+#candela-table th,
+#candela-table td {
+  padding: 4px 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* First column (Vertical \ Horizontal) slightly wider */
+#candela-table th:first-child,
+#candela-table td:first-child {
+  width: 4%;
+  min-width: 40px;
+}
+
+/* All other cells equal width */
+#candela-table th:not(:first-child),
+#candela-table td:not(:first-child) {
+  width: auto;
+}
+
+/* DEPRECATED: Style for tilt-adjusted cells showing the curved range
+#candela-table td.tilt-adjusted-cell {
+  background-color: rgba(173, 216, 230, 0.4); 
+}
+
+body.dark-mode #candela-table td.tilt-adjusted-cell {
+  background-color: rgba(0, 0, 139, 0.3); 
+}
+
+DEPRECATED: Style for tilt-adjusted cells based on direction
+#candela-table td.tilt-adjusted-negative {
+  background-color: rgba(255, 0, 0, 0.4); 
+}
+
+body.dark-mode #candela-table td.tilt-adjusted-negative {
+  background-color: rgba(139, 0, 0, 0.3); 
+}
+
+#candela-table td.tilt-adjusted-positive {
+  background-color: rgba(0, 0, 255, 0.4); 
+}
+
+body.dark-mode #candela-table td.tilt-adjusted-positive {
+  background-color: rgba(0, 0, 139, 0.3); 
+}
+
+#candela-table td.tilt-adjusted-neutral {
+  background-color: rgba(0, 255, 0, 0.4); 
+}
+
+body.dark-mode #candela-table td.tilt-adjusted-neutral {
+  background-color: rgba(0, 100, 0, 0.3); 
+}
+
+DEPRECATED: Override all backgrounds for candela table cells
+#candela-table tr td {
+  background-color: transparent !important;
+}
+*/
+
+/* CRITICAL: BAND HIGHLIGHT OVERRIDES - MUST BE LAST */
+body:not(.dark-mode) #candela-table td.angle-range-dgip,
+body:not(.dark-mode) #candela-table th.angle-range-dgip,
+#candela-table td.angle-range-dgip,
+#candela-table th.angle-range-dgip {
+  background-color: lightgreen !important;
+  color: #000 !important;
+}
+
+body.dark-mode #candela-table td.angle-range-dgip,
+body.dark-mode #candela-table th.angle-range-dgip {
+  background-color: #004d00 !important;
+  color: #eee !important;
+}
+
+body:not(.dark-mode) #candela-table td.angle-range-lli,
+body:not(.dark-mode) #candela-table th.angle-range-lli,
+#candela-table td.angle-range-lli,
+#candela-table th.angle-range-lli {
+  background-color: #ffd9a6 !important;
+  color: #000 !important;
+}
+
+body.dark-mode #candela-table td.angle-range-lli,
+body.dark-mode #candela-table th.angle-range-lli {
+  background-color: #8a4b00;
+  color: #fff5e6
+}
+
+/* Deprecated: row-level overrides that could suppress band colors
+.candela-table-section.collapsed {
+  display: none;
+}
+}
+
+body.dark-mode .imax-value {
+  color: inherit;
+  font-weight: bold;
+}
+
+.global-imax {
+  color: inherit;
+  font-weight: bold;
+}
+
+body.dark-mode .global-imax {
+  color: inherit;
+  font-weight: bold;
+}
+*/
+
+/* Candela table sector-based styling (lighter palette) */
+.sector-c270 {
+  background-color: #9fc4f4 !important; /* Soft blue header */
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.sector-c0 {
+  background-color: #9fc4f4 !important; /* Soft blue header (match C270/C90) */
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.sector-c90 {
+  background-color: #9fc4f4 !important; /* Soft blue header (same as C270) */
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Deprecated: sector cell background fills (keep value cells neutral)
+.sector-c90-orange,
+.sector-c270-orange {
+  background-color: #ffd2a8 !important; 
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.sector-c270-cell {
+  background-color: #f2f7ff !important;
+}
+
+.sector-c0-cell {
+  background-color: #f2f7ff !important;
+}
+
+.sector-c90-cell {
+  background-color: #f2f7ff !important;
+}
+
+.sector-c90-orange-cell,
+.sector-c270-orange-cell {
+  background-color: #fff6ee !important;
+}
+
+.sector-c180-cell {
+  background-color: #fff6ee !important;
+}
+*/
+
+.sector-c90-orange,
+.sector-c270-orange {
+  background-color: #ffd2a8 !important; /* Soft orange header */
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.sector-c180 {
+  background-color: #ffd2a8 !important; /* Soft orange header (same as C0) */
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* .sector-c180-cell {
+  background-color: #fff6ee !important; 
+} */
+
+/* Subtle duplicate hint (do NOT override sector background colors) */
+.duplicate-column {
+  background-color: transparent; /* Removed !important */
+  color: inherit; /* Removed !important */
+  font-weight: 500 !important; /* slight emphasis without recolor */
+}
+
+.duplicate-cell {
+  background-color: transparent !important; /* preserve sector colors */
+}
+
+/* Divider styling */
+.divider-header {
+  background-color: #e6e6e6 !important; /* Light gray */
+  color: #555 !important;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.divider-cell {
+  background-color: #f4f4f4 !important; /* Match gamma header */
+  text-align: center;
+  font-weight: 600;
+  cursor: default;
+  color: #555 !important; /* Match header text color */
+}
+
+.corner-header {
+  background-color: #f8f8f8 !important;
+  font-weight: 600;
+}
+
+/* Dark mode sector styling (subtle) */
+body.dark-mode .sector-c270 {
+  background-color: #3a6fb3 !important; /* Muted dark blue */
+  color: #e8f1ff !important;
+}
+
+body.dark-mode .sector-c0 {
+  background-color: #3a6fb3 !important; /* Muted dark blue (match C270/C90) */
+  color: #e8f1ff !important;
+}
+
+body.dark-mode .sector-c90 {
+  background-color: #3a6fb3 !important; /* Muted dark blue */
+  color: #e8f1ff !important;
+}
+
+/* Deprecated: dark-mode sector cell fills
+body.dark-mode .sector-c90-orange,
+body.dark-mode .sector-c270-orange {
+    background-color: #b77a4e !important;
+    color: #fff3e6 !important;
+}
+
+body.dark-mode .sector-c270-cell {
+  background-color: #162436 !important; 
+}
+
+body.dark-mode .sector-c0-cell {
+  background-color: #162436 !important;
+}
+
+body.dark-mode .sector-c90-cell {
+  background-color: #162436 !important;
+}
+
+body.dark-mode .sector-c90-orange-cell,
+body.dark-mode .sector-c270-orange-cell {
+  background-color: #2a211a !important;
+}
+
+body.dark-mode .sector-c180-cell {
+  background-color: #2a211a !important;
+}
+*/
+
+body.dark-mode .sector-c90-orange,
+body.dark-mode .sector-c270-orange {
+    background-color: #b77a4e !important; /* Muted dark orange */
+    color: #fff3e6 !important;
+}
+
+body.dark-mode .sector-c180 {
+  background-color: #b77a4e !important; /* Muted dark orange (same as C0) */
+  color: #fff3e6 !important;
+}
+
+body.dark-mode .sector-c180-cell {
+  background-color: #2a211a !important; /* Very dark orange tint (same as C0) */
+}
+
+body.dark-mode .duplicate-column {
+  background-color: transparent !important; /* preserve sector colors */
+  color: #eee !important;
+}
+
+body.dark-mode .duplicate-cell {
+  background-color: transparent !important; /* preserve sector colors */
+}
+
+body.dark-mode .divider-header {
+  background-color: #505050 !important; /* Dark gray */
+  color: #ddd !important;
+}
+
+body.dark-mode .divider-cell {
+  background-color: #3a3a3a !important; /* Match dark gamma header */
+  color: #f5f5f5 !important; /* Match dark header text */
+}
+
+body.dark-mode .corner-header {
+  background-color: #444 !important;
+}
+
+/* Calculation table styles */
+#dgip-calculation-details {
+  width: 100%;
+  margin-top: 20px;
+}
+
+#dgip-calculation-steps {
+  max-height: 500px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.calculation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.calculation-table th, 
+.calculation-table td {
+  padding: 4px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+body.dark-mode .calculation-table th, 
+body.dark-mode .calculation-table td {
+  border-color: #555;
+}
+
+.calculation-table th {
+  background-color: #f2f2f2;
+  font-weight: 500;
+}
+
+body.dark-mode .calculation-table th {
+  background-color: #444;
+}
+
+.calculation-table caption {
+  font-weight: bold;
+  padding: 5px;
+  caption-side: top;
+}
+
+/* Luminaire Specification Table */
+.spec-table {
+  width: 100%;
+  margin: 0 auto;
+  table-layout: auto; /* Changed from fixed to auto */ 
+  border-collapse: collapse;
+  min-width: 1800px; /* Ensure table is wide enough to show all columns */
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 6px 4px;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+  font-size: 11px;
+  height: auto;
+  /* white-space: normal; Removed to allow width calculation */
+  border: 1px solid #ccc;
+}
+
+/* Remove inner borders from inputs in the spec table */
+#spec-table input, #spec-table select {
+  border: none;
+  outline: none;
+  width: 90%;
+  font-size: 11px;
+  background: transparent;
+}
+
+body.dark-mode #spec-table input, 
+body.dark-mode #spec-table select {
+  color: #eee;
+}
+
+body.dark-mode .spec-table th,
+body.dark-mode .spec-table td {
+  border-color: #555;
+  color: #eee;
+}
+
+body.dark-mode tr:nth-child(odd) {
+  background-color: #333;
+}
+
+/* Header styles for spec table */
+.spec-table .header-main {
+  background-color: #e6e6e6;
+  font-weight: bold;
+  padding: 8px 4px;
+  font-size: 13px;
+  line-height: 1.2;
+  border: 2px solid #000;
+}
+
+.spec-table .header-sub {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  padding: 6px 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  border: 2px solid #000;
+}
+
+body.dark-mode .spec-table .header-main,
+body.dark-mode .spec-table .header-sub {
+  background-color: #444;
+  color: #eee;
+  border-color: #666;
+}
+
+/* Column width specifications */
+.spec-table .col-item-no { width: 50px; }
+.spec-table .col-make-model { width: auto !important; min-width: 200px !important; max-width: none !important; }
+.spec-table .col-symbol { width: 60px; } /* Narrowed */
+.spec-table .col-quant { width: 50px; }
+.spec-table .col-lumens { width: 90px; }
+.spec-table .col-height { width: 70px; }
+.spec-table .col-tilt { width: 50px; }
+.spec-table .col-category { width: auto !important; min-width: 220px !important; max-width: none !important; } /* Widened min-width */
+.spec-table .col-application { width: 90px; }
+.spec-table .col-intensity { width: 70px; }
+.spec-table .col-angle { width: 90px; }
+.spec-table .col-lr { width: 50px; }
+.spec-table .col-lp { width: 50px; }
+.spec-table .col-dgip { width: 70px; }
+.spec-table .col-dgip-max { width: 70px; }
+.spec-table .col-min-req { width: 70px; }
+.spec-table .col-actual { width: 70px; }
+
+/* Additional table styles */
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.spec-table {
+  font-size: 11px;
+  white-space: nowrap;
+  width: 100%;
+  min-width: 1400px;
+}
+
+/* Ensure consistent column widths */
+.spec-table th, .spec-table td {
+  min-width: 50px;
+  max-width: none;
+}
+
+.spec-table th {
+  padding: 4px;
+  vertical-align: middle;
+}
+
+.spec-table td {
+  padding: 4px;
+  vertical-align: middle;
+}
+
+/* Header styles */
+.spec-table .header-main,
+.spec-table .header-sub {
+  text-align: center;
+  font-weight: bold;
+  background-color: #f0f0f0;
+  border: 1px solid #000;
+}
+
+.spec-table .header-main {
+  font-size: 12px;
+  padding: 6px 4px;
+}
+
+.spec-table .header-sub {
+  font-size: 11px;
+  padding: 4px;
+}
+
+/* Style for the Item No. column */
+.spec-table .col-item-no {
+  width: 50px;
+}
+
+/* Compliance Verification Page Styles */
+#compliance-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap: 15px;
+  margin: 0 auto;
+  padding: 0;
+}
+#placeholder-box {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+#dgip-result {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+#lli-result {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+#uwlr-result {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+#dgip-calculation-details {
+  grid-column: 1 / span 3;
+  grid-row: 3;
+}
+
+#compliance-section > div.compliance-result {
+  min-width: 600px;
+  margin: 0;
+}
+
+.compliance-result {
+  padding: 15px 20px;
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  height: 100%;
+}
+
+.compliance-result h3 {
+  background-color: #f2f2f2;
+  margin: -15px -20px 15px -20px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #ddd;
+  border-radius: 4px 4px 0 0;
+  color: #444;
+  font-size: 15px;
+}
+
+body.dark-mode .compliance-result h3 {
+  background-color: #3a3a3a;
+  color: #eee;
+  border-bottom-color: #555;
+}
+
+body.dark-mode .compliance-result {
+  background-color: #333;
+  border-color: #555;
+}
+
+.compliance-table {
+  width: 100%;
+  margin: 12px 0;
+}
+
+.compliance-table th,
+.compliance-table td {
+  padding: 6px 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.compliance-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+body.dark-mode .compliance-table th {
+  background-color: #444;
+}
+
+/* Calculation notes styling */
+.calculation-note {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-left: 4px solid #6c757d;
+  border-radius: 4px;
+}
+
+body.dark-mode .calculation-note {
+  background-color: #2a2a2a;
+  border-left-color: #888;
+  color: #ccc;
+}
+
+.calculation-note p {
+  margin: 0;
+}
+
+.calculation-note small {
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+#compliance-section select {
+  width: auto;
+  min-width: 200px;
+  margin-left: 8px;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 14px;
+  height: 32px;
+  cursor: pointer;
+}
+
+#compliance-section p {
+  margin: 12px 0;
+}
+
+body.dark-mode #compliance-section select {
+  background-color: #444;
+  border-color: #666;
+  color: #eee;
+}
+
+#compliance-section label {
+  display: inline-block;
+  min-width: 140px;
+  margin-right: 8px;
+  font-size: 14px;
+  color: #555;
+}
+
+body.dark-mode #compliance-section label {
+  color: #ddd;
+}
+
+#calculate-compliance {
+  margin: 0 0 15px 0;
+  display: inline-block;
+  width: auto;
+  min-width: 100px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: normal;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  height: 24px;
+  line-height: 16px;
+}
+
+#calculate-compliance:hover {
+  background-color: #e8e8e8;
+}
+
+body.dark-mode #calculate-compliance {
+  background-color: #444;
+  border-color: #555;
+  color: #eee;
+}
+
+body.dark-mode #calculate-compliance:hover {
+  background-color: #505050;
+}
+
+/* Compliance status colors */
+.spec-table .compliant,
+.compliant {
+  color: #00a000 !important;
+  font-weight: bold;
+}
+
+body.dark-mode .spec-table .compliant,
+body.dark-mode .compliant {
+  color: #4caf50 !important;
+  font-weight: bold;
+}
+
+.spec-table .non-compliant,
+.non-compliant {
+  color: #ff0000 !important;
+  font-weight: bold;
+}
+
+body.dark-mode .spec-table .non-compliant,
+body.dark-mode .non-compliant {
+  color: #ff6b6b !important;
+  font-weight: bold;
+}
+
+/* Specific styling for compliance status elements */
+#dgip-status.compliant,
+#lli-status.compliant,
+#lli-80-90-status.compliant,
+#lli-90-status.compliant,
+#uwlr-status.compliant,
+td#dgip-status.compliant,
+td#lli-80-90-status.compliant,
+td#lli-90-status.compliant,
+td#uwlr-status.compliant,
+span#lli-status.compliant {
+  color: #00a000 !important;
+  font-weight: bold !important;
+  background-color: transparent !important;
+}
+
+body.dark-mode #dgip-status.compliant,
+body.dark-mode #lli-status.compliant,
+body.dark-mode #lli-80-90-status.compliant,
+body.dark-mode #lli-90-status.compliant,
+body.dark-mode #uwlr-status.compliant,
+body.dark-mode td#dgip-status.compliant,
+body.dark-mode td#lli-80-90-status.compliant,
+body.dark-mode td#lli-90-status.compliant,
+body.dark-mode td#uwlr-status.compliant,
+body.dark-mode span#lli-status.compliant {
+  color: #4caf50 !important;
+  font-weight: bold !important;
+  background-color: transparent !important;
+}
+
+#dgip-status.non-compliant,
+#lli-status.non-compliant,
+#lli-80-90-status.non-compliant,
+#lli-90-status.non-compliant,
+#uwlr-status.non-compliant,
+td#dgip-status.non-compliant,
+td#lli-80-90-status.non-compliant,
+td#lli-90-status.non-compliant,
+td#uwlr-status.non-compliant,
+span#lli-status.non-compliant {
+  color: #ff0000 !important;
+  font-weight: bold !important;
+  background-color: transparent !important;
+}
+
+body.dark-mode #dgip-status.non-compliant,
+body.dark-mode #lli-status.non-compliant,
+body.dark-mode #lli-80-90-status.non-compliant,
+body.dark-mode #lli-90-status.non-compliant,
+body.dark-mode #uwlr-status.non-compliant,
+body.dark-mode td#dgip-status.non-compliant,
+body.dark-mode td#lli-80-90-status.non-compliant,
+body.dark-mode td#lli-90-status.non-compliant,
+body.dark-mode td#uwlr-status.non-compliant,
+body.dark-mode span#lli-status.non-compliant {
+  color: #ff6b6b !important;
+  font-weight: bold !important;
+  background-color: transparent !important;
+}
+
+/* Override any background color for compliance status cells */
+body.dark-mode td#dgip-status,
+body.dark-mode td#lli-80-90-status,
+body.dark-mode td#lli-90-status,
+body.dark-mode td#uwlr-status {
+  background-color: transparent !important;
+}
+
+/* Tilt Angle Input Styling */
+.tilt-angle-input {
+  padding: 8px;
+  width: 100px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.tilt-angle-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+  outline: none;
+}
+
+.tilt-angle-input:active {
+  background-color: #f0f8ff;
+}
+
+body.dark-mode .tilt-angle-input {
+  background-color: #444;
+  border-color: #666;
+  color: #eee;
+}
+
+body.dark-mode .tilt-angle-input:focus {
+  border-color: #64B5F6;
+  box-shadow: 0 0 5px rgba(100, 181, 246, 0.5);
+}
+
+body.dark-mode .tilt-angle-input:active {
+  background-color: #2a3f52;
+}
+
+.band-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.band-toggle-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.band-toggle-group label input {
+  margin: 0;
+}
+
+body.dark-mode .band-toggle-group label {
+  color: #eee;
+}
+
+.candela-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  margin-bottom: 10px;
+}
+
+.candela-table-header .band-toggle-group {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.candela-table-section.collapsed {
+  display: none;
+}
+
+
+.collapsible-card {
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  margin-top: 20px;
+  overflow: hidden;
+  background-color: #fdfdfd;
+}
+
+.collapsible-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background-color: #e1e1e1;
+  color: #2c3e50;
+  padding: 16px 20px;
+}
+
+.collapsible-card__title {
+  flex: 1 1 auto;
+  min-width: 240px;
+}
+
+.collapsible-card__title h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.collapsible-card__subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.collapsible-card__actions {
+  flex: 0 0 auto;
+}
+
+.collapsible-card__toggle {
+  background-color: transparent;
+  border: 1px solid #6c6c6c;
+  color: #2c3e50;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.collapsible-card__toggle:hover {
+  background-color: rgba(0,0,0,0.08);
+}
+.collapsible-card__body {
+  padding: 16px 20px 20px;
+  background-color: #fff;
+}
+
+.collapsible-card__body.collapsed {
+  display: none;
+}
+
+.collapsible-card__controls {
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.collapsible-card__controls .tilt-input-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.collapsible-card__controls .tilt-input-group label {
+  color: #2c3e50;
+}
+
+.collapsible-card__controls .band-toggle-group {
+  flex: 1 1 260px;
+  justify-content: flex-start;
+}
+
+body.dark-mode .collapsible-card__controls .tilt-input-group label {
+  color: #eee;
+}
+
+body.dark-mode .collapsible-card {
+  border-color: #333;
+  background-color: #222;
+}
+
+body.dark-mode .collapsible-card__header {
+  background-color: #1f1f1f;
+  color: #eee;
+}
+
+body.dark-mode .collapsible-card__toggle {
+  border-color: rgba(255,255,255,0.4);
+  color: #eee;
+}
+
+body.dark-mode .collapsible-card__toggle:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+body.dark-mode .collapsible-card__body {
+  background-color: #2b2b2b;
+}
+
+/* Polar diagram container centering */
+#polar-diagram-mount {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 400px;
+}
+
+.polar-viewer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Button and form styles moved to buttons-forms.css */
+/* (All .action-button, .file-label, .luminaire-select, .table-select, .criteria-select, .table-input, and their dark mode variants have been removed from here) */
+
+/* Utility and data display styles moved to utility.css */
+/* (All .scroll-container, .row, .column, .section-header, .field-label, .field-input, .field-name, .keywords-section, .luminaire-section, .data-column, .editable-input, and their dark mode variants have been removed from here) */
+
+.main-content {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding-left: 25mm;
+  padding-right: 25mm;
+}
+
+@media (max-width: 1200px) {
+  .main-content {
+    padding-left: 15mm;
+    padding-right: 15mm;
+  }
+}
+
+@media (max-width: 700px) {
+  .main-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* Category P Table styling moved to spec-table-catp.css - removed duplicates */
+
+/* Remove scroll-container from Category P table */
+#CategoryP .scroll-container {
+  display: none !important;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  min-width: 120px;
+}
+.logo {
+  margin-right: 8px;
+}
+.light-mode-image { display: block; }
+.dark-mode-image { display: none; }
+body.dark-mode .light-mode-image { display: none; }
+body.dark-mode .dark-mode-image { display: block; }
+.header-flex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 48px;
+}
+
+/* Methodology: generic boxes + dark mode */
+.info-box,
+.example-box,
+.caution-box,
+.table-container {
+  background: #fff;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+body.dark-mode .info-box,
+body.dark-mode .example-box,
+body.dark-mode .caution-box,
+body.dark-mode .table-container {
+  background: #2a2a2a;
+  border-color: #444;
+}
+
+.caution-box { border-left: 4px solid #6c757d; }
+body.dark-mode .caution-box { border-left-color: #999; }
+
+/* Inline formula block styling (align with existing equations style) */
+.formula {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  margin: 15px 0;
+  padding: 10px;
+  text-align: center;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+body.dark-mode .formula { background: #1a1a1a; }
+
+/* Dark mode text fixes for Methodology sections */
+body.dark-mode #Methodology,
+body.dark-mode #MethodDGIP,
+body.dark-mode #MethodLuminousArea,
+body.dark-mode #MethodUWLR { color: #eee !important; }
+
+body.dark-mode #Methodology p,
+body.dark-mode #Methodology li,
+body.dark-mode #Methodology td,
+body.dark-mode #Methodology th,
+body.dark-mode #MethodDGIP p,
+body.dark-mode #MethodDGIP li,
+body.dark-mode #MethodDGIP td,
+body.dark-mode #MethodDGIP th,
+body.dark-mode #MethodLuminousArea p,
+body.dark-mode #MethodLuminousArea li,
+body.dark-mode #MethodLuminousArea td,
+body.dark-mode #MethodLuminousArea th,
+body.dark-mode #MethodUWLR p,
+body.dark-mode #MethodUWLR li,
+body.dark-mode #MethodUWLR td,
+body.dark-mode #MethodUWLR th { color: #eee !important; }
+
+body.dark-mode #Methodology .image-caption,
+body.dark-mode #MethodDGIP .image-caption,
+body.dark-mode #MethodLuminousArea .image-caption,
+body.dark-mode #MethodUWLR .image-caption { color: #ccc !important; }
+
+body.dark-mode #Methodology a,
+body.dark-mode #MethodDGIP a,
+body.dark-mode #MethodLuminousArea a,
+body.dark-mode #MethodUWLR a { color: #64B5F6; }
+
+/* Enhanced dark mode support for modals and popups */
+body.dark-mode .modal-content {
+  background-color: #2a2a2a !important;
+  color: #eee !important;
+  border: 1px solid #555 !important;
+}
+
+body.dark-mode .modal-header {
+  border-bottom: 1px solid #555 !important;
+}
+
+body.dark-mode .modal-body {
+  color: #eee !important;
+}
+
+/* Ensure all form elements in modals are properly styled */
+body.dark-mode .modal select,
+body.dark-mode .modal input,
+body.dark-mode .modal textarea {
+  background-color: #444 !important;
+  color: #eee !important;
+  border: 1px solid #555 !important;
+}
+
+/* Fix for any remaining light backgrounds in complex tables */
+body.dark-mode .category-p-table,
+body.dark-mode .spec-table,
+body.dark-mode .compliance-table {
+  background-color: #2a2a2a !important;
+}
+
+body.dark-mode .category-p-table td,
+body.dark-mode .spec-table td,
+body.dark-mode .compliance-table td {
+  background-color: #333 !important;
+  color: #eee !important;
+  border-color: #555 !important;
+}
+
+body.dark-mode .category-p-table th,
+body.dark-mode .spec-table th,
+body.dark-mode .compliance-table th {
+  background-color: #444 !important;
+  color: #eee !important;
+  border-color: #555 !important;
+}
+
+/* Final band overrides after row striping */
+body.dark-mode #candela-table td.angle-range-dgip,
+body.dark-mode #candela-table tr:nth-child(even) td.angle-range-dgip,
+body.dark-mode #candela-table tr:nth-child(odd) td.angle-range-dgip,
+body.dark-mode #candela-table th.angle-range-dgip {
+  background-color: #004d00 !important;
+  color: #eee !important;
+}
+
+body.dark-mode #candela-table td.angle-range-lli,
+body.dark-mode #candela-table tr:nth-child(even) td.angle-range-lli,
+body.dark-mode #candela-table tr:nth-child(odd) td.angle-range-lli,
+body.dark-mode #candela-table th.angle-range-lli {
+  background-color: #8a4b00 !important;
+  color: #fff5e6 !important;
+}
+
+/* Deprecated: max band red styling
+/* Deprecated: max band red styling
+#candela-table td.band-max-cell {
+  font-weight: 700;
+  color: #b30000;
+  background-color: inherit !important;
+  border-color: inherit !important;
+}
+
+body.dark-mode #candela-table td.band-max-cell {
+  color: #ff6666;
+  background-color: inherit !important;
+  border-color: inherit !important;
+}
+*/
+*/
+
+/* Candela table layout adjustments */
+#candela-table th.candela-gamma-header {
+  text-align: center;
+  font-weight: 600;
+  background-color: #f4f4f4;
+}
+
+body.dark-mode #candela-table th.candela-gamma-header {
+  background-color: #3a3a3a;
+  color: #f5f5f5;
+}
+
+#candela-table th.candela-cplane-header {
+  text-align: center;
+  font-weight: 500;
+}
+
+#candela-table th.candela-header-first {
+  background-color: #e6f0ff;
+}
+
+#candela-table th.candela-header-second {
+  background-color: #ffe9d6;
+}
+
+body.dark-mode #candela-table th.candela-header-first {
+  background-color: #1f2b3d;
+  color: #deebff;
+}
+
+body.dark-mode #candela-table th.candela-header-second {
+  background-color: #3a2616;
+  color: #ffe6c7;
+}
+
+#candela-table th.candela-header-c90 {
+  color: #d26900;
+}
+
+#candela-table th.candela-header-c270 {
+  color: #1e4ea1;
+}
+
+body.dark-mode #candela-table th.candela-header-c90 {
+  color: #ffb267;
+}
+
+body.dark-mode #candela-table th.candela-header-c270 {
+  color: #7fb0ff;
+}
+
+#candela-table th.candela-header-duplicate,
+#candela-table td.candela-cell-duplicate {
+  font-weight: 600;
+}
+
+#candela-table th.candela-header-duplicate--left,
+#candela-table td.candela-cell-duplicate--left {
+  border-right: 2px solid #c0d6f3;
+}
+
+#candela-table th.candela-header-duplicate--right,
+#candela-table td.candela-cell-duplicate--right {
+  border-left: 2px solid #f2c7a0;
+}
+
+#candela-table th.candela-negative-gamma-header,
+#candela-table td.candela-negative-gamma-cell {
+  background-color: #ffe6cc !important;
+  color: #8a4700;
+}
+
+body.dark-mode #candela-table th.candela-negative-gamma-header,
+body.dark-mode #candela-table td.candela-negative-gamma-cell {
+  background-color: #5a3210 !important;
+  color: #ffddb4;
+}
+
+#candela-table th.candela-divider-header,
+#candela-table td.candela-divider-cell {
+  border-left: 3px solid #f2c398;
+  border-right: 3px solid #f2c398;
+}
+
+body.dark-mode #candela-table th.candela-divider-header,
+body.dark-mode #candela-table td.candela-divider-cell {
+  border-color: #7a4a1a;
+}
+
+#candela-table td.candela-divider-cell {
+  text-align: center;
+  font-weight: 600;
+}
+
+#candela-table td.candela-value-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deprecated: Alternating cell backgrounds
+#candela-table td.candela-cell-first {
+  background-color: #f2f7ff;
+}
+
+#candela-table td.candela-cell-second {
+  background-color: #fff3e5;
+}
+
+body.dark-mode #candela-table td.candela-cell-first {
+  background-color: #17273b;
+  color: #dfe9ff;
+}
+
+body.dark-mode #candela-table td.candela-cell-second {
+  background-color: #2f1f11;
+  color: #ffe6ca;
+}
+*/
