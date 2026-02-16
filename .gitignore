@@ -37,6 +37,12 @@ image.png
 .clinerules/
 .playwright-mcp/
 
+# Standalone polar diagram (duplicate of public/polar-viewer)
+POLAR-DIAGRAM/
+
+# Windows convenience scripts
+start.bat
+
 # Logs
 logs/
 *.log
