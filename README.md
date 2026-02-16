@@ -1,6 +1,6 @@
 # IES Compliance Tool
 
-**An open-source web application for evaluating outdoor luminaire compliance with AS/NZS 1158.3.1:2020 — Category P pedestrian lighting.**
+**A web application for evaluating outdoor luminaire compliance with AS/NZS 1158.3.1:2020 — Category P pedestrian lighting.**
 
 Parse IES (LM-63-2002) photometric files, apply real-world tilt adjustments, and instantly verify DGIP, LLI, and UWLR compliance from a single workspace. Built for lighting engineers, designers, and certifiers working with the Australian/New Zealand road and public-space lighting standard series.
 
@@ -83,15 +83,16 @@ Built-in methodology tabs explaining:
 ### Run Locally
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/<your-org>/ies-compliance-tool.git
+# 1. Clone the repo (replace with your actual repository URL)
+git clone https://github.com/YOUR-USERNAME/ies-compliance-tool.git
 cd ies-compliance-tool
 
 # 2. Install dependencies
 npm install
 
 # 3. Create your environment file
-cp .env.example .env
+cp .env.example .env          # Linux/macOS
+# copy .env.example .env      # Windows CMD
 #    Edit .env and set a strong API_KEY (used to protect write/delete endpoints)
 
 # 4. Start the server
@@ -111,7 +112,7 @@ docker build -t ies-tool .
 docker run -p 8090:8090 --env-file .env ies-tool
 ```
 
-On Windows, you can also use the included `start.bat` which tears down, rebuilds (no cache), and restarts the container:
+On Windows, you can also use the included `start.bat` which tears down, rebuilds (no cache), and starts the container in the foreground:
 
 ```bat
 .\start.bat
@@ -255,7 +256,6 @@ All endpoints are rate-limited to **200 requests per 15-minute window** per IP.
 | `NODE_ENV` | `development` | No | Set to `production` to disable Dev Lab access |
 | `API_KEY` | — | **Yes** | Secret for write/delete API authentication |
 | `CORS_ORIGINS` | — | No | Comma-separated allowed browser origins for cross-origin API access |
-| `CLOUDFLARE_TUNNEL_TOKEN` | — | No | Optional token for Cloudflare Tunnel remote access |
 
 Copy `.env.example` to `.env` and fill in your values.
 
@@ -309,7 +309,11 @@ Contributions are welcome! To get started:
 ### Development Mode
 
 ```bash
+# Linux/macOS
 npm run dev
+
+# Windows (npm run dev uses Unix shell syntax — run directly instead)
+set NODE_ENV=development & node --watch server.js
 ```
 
 This starts the server with `--watch` for auto-reload. The Dev Lab is accessible at `http://localhost:8090/dev`.

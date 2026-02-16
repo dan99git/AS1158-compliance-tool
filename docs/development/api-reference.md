@@ -22,19 +22,18 @@ Write and delete endpoints are protected by API key authentication. Include the 
 x-api-key: your-secret-api-key
 ```
 
-The API key is configured via the `API_KEY` environment variable. If `API_KEY` is not set, write/delete endpoints operate without authentication (a warning is logged on the server).
+The API key is configured via the `API_KEY` environment variable. If `API_KEY` is not set, write/delete endpoints return **HTTP 503** (`"Server misconfiguration: API authentication is not configured."`) — they are disabled, not unprotected. In `production` mode, the server refuses to start without a valid `API_KEY`.
 
 ---
 
 ## Rate Limiting
 
-All endpoints are rate-limited to **200 requests per 15-minute window** per IP address. Rate limit headers are included in responses:
+All endpoints are rate-limited to **200 requests per 15-minute window** per IP address. Standard IETF rate limit headers are included in responses:
 
 | Header | Description |
 |--------|-------------|
-| `RateLimit-Limit` | Maximum requests per window |
-| `RateLimit-Remaining` | Requests remaining in current window |
-| `RateLimit-Reset` | Seconds until the window resets |
+| `RateLimit` | Combined rate-limit info (IETF draft-6 format) |
+| `RateLimit-Policy` | Rate-limit policy for the endpoint |
 
 ---
 

@@ -91,10 +91,10 @@ docker compose up -d
 For environments where Docker is not available.
 
 ```bash
-# 1. Clone and install
-git clone https://github.com/<your-org>/ies-compliance-tool.git
+# 1. Clone and install (replace with your actual repository URL)
+git clone https://github.com/YOUR-USERNAME/ies-compliance-tool.git
 cd ies-compliance-tool
-npm ci --only=production
+npm ci --omit=dev
 
 # 2. Configure environment
 cp .env.example .env
@@ -152,7 +152,7 @@ pm2 startup
 | `PORT` | `8090` | No | HTTP listen port |
 | `NODE_ENV` | `development` | **Yes** (set to `production`) | Disables dev routes and verbose logging |
 | `API_KEY` | — | **Yes** | Secret key for write/delete API endpoints. Generate with: `openssl rand -base64 32` |
-| `CLOUDFLARE_TUNNEL_TOKEN` | — | No | For Cloudflare Tunnel remote access |
+| `CORS_ORIGINS` | — | No | Comma-separated allowed browser origins (e.g. `https://example.com,https://app.example.com`). If unset, CORS allows all origins. |
 
 ### Generating a Strong API Key
 
@@ -256,7 +256,7 @@ Or use `start.bat` on Windows.
 ```bash
 cd /opt/ies-compliance-tool
 git pull origin main
-npm ci --only=production
+npm ci --omit=dev
 sudo systemctl restart ies-tool
 ```
 
@@ -305,7 +305,7 @@ The app includes several security measures out of the box:
 | Measure | Details |
 |---------|---------|
 | **helmet** | Sets security HTTP headers (X-Content-Type-Options, X-Frame-Options, etc.) |
-| **cors** | CORS enabled (configure `origin` in code if you need to restrict) |
+| **cors** | CORS enabled — restrict allowed origins via `CORS_ORIGINS` env var |
 | **Rate limiting** | 200 req/15 min per IP |
 | **API key auth** | Write/delete endpoints require `x-api-key` header |
 | **Filename sanitisation** | Path traversal prevention on all file operations |
@@ -317,7 +317,7 @@ The app includes several security measures out of the box:
 - [ ] Run behind HTTPS (reverse proxy or tunnel)
 - [ ] Use a strong, unique `API_KEY` (32+ random characters)
 - [ ] Set `NODE_ENV=production` to disable dev routes
-- [ ] If not using CORS, restrict the `origin` option in `cors()` to your domain
+- [ ] If not using CORS, set `CORS_ORIGINS` to your domain(s) only
 - [ ] Regularly update dependencies: `npm audit` and `npm update`
 - [ ] Back up the `stored_files/` directory or Docker volume
 

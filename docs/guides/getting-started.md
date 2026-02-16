@@ -50,7 +50,9 @@ See the [README](../README.md) for full installation instructions. The short ver
 
 ```bash
 npm install
-cp .env.example .env   # then edit .env and set API_KEY
+cp .env.example .env          # Linux/macOS
+# copy .env.example .env      # Windows CMD
+# then edit .env and set API_KEY
 npm start              # → http://localhost:8090
 ```
 
@@ -137,16 +139,19 @@ Shows:
 4. **Values at DGIP Maximum** — The exact C angle, gamma angle, intensity, and projected area producing worst-case DGIP
 5. **Intensity Validation Summary** — Valid vs. absolute maximum DGIP (shown when tilt ≠ 0)
 
-**Mounting Height limits:**
-- Below 6m → DGIP ≤ 500
-- 6m and above → DGIP ≤ 1000
+**DGIP limits** (application and mounting-height dependent):
+
+| Application | DG Class | Below 6 m | 6 m and above |
+|-------------|----------|-----------|---------------|
+| PA, LATM | DG Class 1 | ≤ 42,000 | ≤ 50,000 |
+| PR, PP | DG Class 2 | ≤ 35,000 | ≤ 40,000 |
 
 #### LLI Section
 | Range | ≤ 4,000 lm | > 4,000 lm |
 |-------|-----------|-----------|
 | 80° to <90° | Max 720 cd | Max 180 cd/klm |
 | At 90° | Max 300 cd | Max 80 cd/klm |
-
+> **LATM override:** For LATM applications, the 80–90° limit is the higher of **2,700 cd** (absolute floor) and the flux-based limit (180 cd/klm).
 #### UWLR Section
 Shows calculated percentage, allowed percentage, and compliance status. Controls for application type (PA/PR/LATM) and source type (SSL/Non-SSL).
 
@@ -170,7 +175,7 @@ Click **Add Row** to add entries. Compliance cells auto-calculate.
 Evaluates entire Category P installations against Tables 2.1–2.5 and 3.1–3.2.
 
 Covers:
-- Road/pathway classification and subcategory selection (PR, PP, PC, PA, PE)
+- Road/pathway classification and subcategory selection (PR, PA)
 - Selection criteria (vehicle movements, pedestrian activity, fear of crime, amenity)
 - Maintenance factor calculation (LDD × LLD)
 - Light technical parameters (average horizontal illuminance, point illuminance, uniformity, vertical illuminance)
@@ -238,6 +243,8 @@ Prevents excessive light at near-horizontal angles.
 - 80° to <90°: Max **180 cd per 1,000 lm**
 - At 90°: Max **80 cd per 1,000 lm**
 
+**LATM override:** For LATM applications, the 80–90° limit is the higher of **2,700 cd** (absolute floor) and the flux-based limit.
+
 With tilt, measurement angles shift — e.g., with 10° upward tilt, original 80° becomes 70° in tilted frame.
 
 ### UWLR Explained
@@ -250,9 +257,9 @@ Calculated by integrating candela distribution over the upper hemisphere (gamma 
 
 | Application | SSL | Non-SSL |
 |-------------|-----|---------|
-| PR, PP, PC (local roads) | ≤ 1% | ≤ 3% |
-| PA, PE (public spaces) | ≤ 3% | ≤ 5% |
-| LATMs, roundabouts, car parks | ≤ 5% | ≤ 5% |
+| PR (local roads) | ≤ 1% | ≤ 4% |
+| PA (public activity) | ≤ 3% | ≤ 5% |
+| LATM (roundabouts, car parks) | ≤ 1% | ≤ 4% |
 
 ### Luminous Area & Projected Area
 
