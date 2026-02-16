@@ -40,6 +40,9 @@ image.png
 # Standalone polar diagram (duplicate of public/polar-viewer)
 POLAR-DIAGRAM/
 
+# Local archive folder
+archive/
+
 # Logs
 logs/
 *.log
