@@ -10,7 +10,18 @@ const app = express();
 
 const PORT = process.env.PORT || 8090;
 const NODE_ENV = process.env.NODE_ENV || 'development';
-const API_KEY = process.env.API_KEY;
+const API_KEY = (process.env.API_KEY || '').trim();
+const CORS_ORIGINS = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+const hasApiKey = API_KEY.length > 0;
+const isDefaultApiKey = API_KEY === 'change-me-to-a-strong-secret';
+
+if (NODE_ENV === 'production' && (!hasApiKey || isDefaultApiKey)) {
+  console.error('FATAL: API_KEY must be set to a strong non-default value in production.');
+  process.exit(1);
+}
 
 const storedFilesDir = path.join(__dirname, 'stored_files');
 if (!fs.existsSync(storedFilesDir)) {
@@ -38,7 +49,14 @@ app.use(helmet({
 }));
 
 // CORS
-app.use(cors());
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    if (NODE_ENV !== 'production' && CORS_ORIGINS.length === 0) return callback(null, true);
+    if (CORS_ORIGINS.includes(origin)) return callback(null, true);
+    return callback(new Error('CORS: origin not allowed'));
+  },
+}));
 
 // Request logging
 app.use(morgan(NODE_ENV === 'production' ? 'combined' : 'dev'));
@@ -58,9 +76,8 @@ app.use(express.json({ limit: '5mb' }));
 // ─── API Key Auth Middleware ─────────────────────────────────────────────────
 
 function requireApiKey(req, res, next) {
-  if (!API_KEY) {
-    console.warn('WARNING: API_KEY is not set — write/delete endpoints are unprotected');
-    return next();
+  if (!hasApiKey) {
+    return res.status(503).json({ error: 'Server misconfiguration: API authentication is not configured.' });
   }
   const provided = req.headers['x-api-key'];
   if (provided !== API_KEY) {
@@ -70,6 +87,16 @@ function requireApiKey(req, res, next) {
 }
 
 // ─── Static Files ────────────────────────────────────────────────────────────
+
+if (NODE_ENV === 'production') {
+  app.use((req, res, next) => {
+    const blockedPaths = new Set(['/dev', '/dev.html', '/dev-access', '/dev-access.html']);
+    if (blockedPaths.has(req.path) || req.path === '/js/dev.js' || req.path.startsWith('/js/dev/')) {
+      return res.status(404).json({ error: 'Not found.' });
+    }
+    return next();
+  });
+}
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/polar-viewer', express.static(polarViewerDir));
@@ -202,3 +229,4 @@ function shutdown(signal) {
 
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));
+
