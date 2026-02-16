@@ -320,6 +320,18 @@ This starts the server with `--watch` for auto-reload. The Dev Lab is accessible
 
 © 2025 Eminent Services Group Pty Ltd trading as **ai Lighting**.
 
-This tool is the property of Eminent Services Group Pty Ltd trading as ai Lighting and cannot be reproduced or used without expressed permission. Produced with approval from Standards Australia as not infringing on copyright material.
+This project is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) licence.
 
-For licensing enquiries, contact **support@ailighting.com**.
+**You are free to:**
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material
+
+**Under the following terms:**
+- **Attribution** — You must give appropriate credit, provide a link to the licence, and indicate if changes were made.
+- **NonCommercial** — You may not use the material for commercial purposes.
+
+Produced with approval from Standards Australia as not infringing on copyright material.
+
+For commercial licensing enquiries, contact **support@ailighting.com**.
+
+[![CC BY-NC 4.0](https://licensebuttons.net/l/by-nc/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc/4.0/)
