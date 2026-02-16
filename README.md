@@ -57,7 +57,13 @@ docker run -p 8090:8090 --env-file .env ies-tool
 │   ├── css/               # Stylesheets
 │   ├── js/                # Client-side JavaScript modules
 │   └── polar-viewer/      # Polar diagram sub-application
-├── archive/               # Historical docs & planning (not deployed)
+├── docs/                  # All project documentation
+│   ├── guides/            # User-facing how-to guides
+│   ├── reference/         # Technical standards & research
+│   ├── development/       # Architecture, roadmaps, planning
+│   └── historical/        # Completed task plans (decision record)
+├── scripts/               # Utility & audit scripts
+├── start.bat              # Docker rebuild-and-run script
 ├── Dockerfile             # Production Docker image
 ├── docker-compose.yml     # Docker Compose configuration
 └── .env.example           # Environment variable template
