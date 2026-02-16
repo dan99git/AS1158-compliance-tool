@@ -8,16 +8,19 @@ services:
     restart: unless-stopped
     ports:
       - "8090:8090"
+    env_file:
+      - .env
     environment:
       - PORT=8090
       - NODE_ENV=production
     volumes:
       - stored_files:/app/stored_files
-      - ./public:/app/public
-      - ./scripts:/app/scripts
-      - ./plugins:/app/plugins
-      - ./server.js:/app/server.js
-      - ./package.json:/app/package.json
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8090/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   stored_files:

@@ -1,57 +1,47 @@
 // dev.js - Development Lab Main Script
 import { state } from './modules/globals.js';
 import { parseIESFile } from './modules/iesParser.js';
-import { parseLDTFile } from './modules/ldtParser.js';
 import { CandelaGrid, TiltedCandelaGrid, reaimCandela } from './modules/tiltCalculations.js';
 import { ensureStandardHorizontalGrid } from './modules/dataDisplay.js';
+import { devState } from './dev/devState.js';
+import { initTabs as initTabsModule, initDarkMode as initDarkModeModule } from './dev/devLayout.js';
+import { initFileLoader as initFileLoaderModule } from './dev/devFileLoader.js';
+import { initIsoCandelaControls as initIsoCandelaControlsModule } from './dev/devIsoCandela.js';
+import { initIsoIlluminanceControls as initIsoIlluminanceControlsModule } from './dev/devIsoIlluminance.js';
+import { initCandelaTableControls as initCandelaTableControlsModule } from './dev/devCandelaTable.js';
+import { initDataExplorer as initDataExplorerModule } from './dev/devDataExplorer.js';
+import { initPlayground as initPlaygroundModule } from './dev/devPlayground.js';
+import { init3DVisualizer as init3DVisualizerModule } from './dev/dev3D.js';
+import { initLCSCalculator as initLCSCalculatorModule } from './dev/devLcs.js';
 
-// Development state
-const devState = {
-  currentGrid: null,
-  tiltedGrid: null,
-  loadedFile: null,
-  lcsReport: null
-};
-
-// Initialize
+// Initialize Dev Lab
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Development Lab initialized');
-  initTabs();
-  initDarkMode();
-  initFileLoader();
-  initIsoCandelaControls();
-  initIsoIlluminanceControls();
-  initCandelaTableControls();
-  init3DVisualizer();
-  initLCSCalculator();
-  initDataExplorer();
-  initPlayground();
-  
+  initTabsModule();
+  initDarkModeModule();
+  initFileLoaderModule();
+  initIsoCandelaControlsModule();
+  initIsoIlluminanceControlsModule();
+  initCandelaTableControlsModule();
+  init3DVisualizerModule();
+  initLCSCalculatorModule();
+  initDataExplorerModule();
+  initPlaygroundModule();
+
   // Back to main button
   document.getElementById('back-to-main')?.addEventListener('click', () => {
     window.location.href = '/';
   });
 });
 
-// Tab Management
-function initTabs() {
-  const tabLinks = document.querySelectorAll('.tablinks');
-  const tabContents = document.querySelectorAll('.tabcontent');
-  
-  tabLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      const targetTab = e.target.getAttribute('data-tab');
-      
-      // Hide all tabs
-      tabContents.forEach(content => content.style.display = 'none');
-      tabLinks.forEach(l => l.classList.remove('active'));
-      
-      // Show selected tab
-      document.getElementById(targetTab).style.display = 'block';
-      e.target.classList.add('active');
-    });
-  });
-}
+// Export for console debugging
+window.devLab = {
+  state: devState,
+  globalState: state,
+  CandelaGrid,
+  TiltedCandelaGrid,
+  reaimCandela
+};
 
 // Dark Mode
 function initDarkMode() {

@@ -4,14 +4,40 @@ npm-debug.log
 
 # Environment variables
 .env
+.env.example
 
-# Backups
+# Backups & temp
 backups/
+*.bak
+
+# Archive (docs/planning - not needed in image)
+archive/
+
+# Documentation (not needed in image)
+*.md
+!README.md
+
+# Sample/test files
+*.ies
+stored_files/
+
+# Development files
+POLAR-DIAGRAM/
+scripts/
+start.bat
+image.png
+.htaccess
+
+# IDE / Editor / AI tool configs
+.vscode/
+.clinerules/
+.playwright-mcp/
 
 # Docker
 .dockerignore
 Dockerfile
 docker-compose.yml
+docker-compose.prod.yml
 
 # Git
 .git

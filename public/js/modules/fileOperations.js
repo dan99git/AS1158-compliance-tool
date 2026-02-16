@@ -524,11 +524,51 @@ function clearLoadedFile() {
   
   // Clear compliance results
   const dgipValue = document.getElementById('dgip-value');
-  const lliValue = document.getElementById('lli-80-90-value');
+  const dgipMax = document.getElementById('dgip-max');
+  const dgipStatus = document.getElementById('dgip-status');
+  const lli8090Allowed = document.getElementById('lli-80-90-allowed');
+  const lli8090Observed = document.getElementById('lli-80-90-observed');
+  const lli8090Status = document.getElementById('lli-80-90-status');
+  const lli90Allowed = document.getElementById('lli-90-allowed');
+  const lli90Observed = document.getElementById('lli-90-observed');
+  const lli90Status = document.getElementById('lli-90-status');
+  const lliStatus = document.getElementById('lli-status');
   const uwlrValue = document.getElementById('uwlr-value');
+  const uwlrMax = document.getElementById('uwlr-max');
+  const uwlrStatus = document.getElementById('uwlr-status');
+
   if (dgipValue) dgipValue.textContent = '-';
-  if (lliValue) lliValue.textContent = '-';
+  if (dgipMax) dgipMax.textContent = '-';
+  if (dgipStatus) {
+    dgipStatus.textContent = '-';
+    dgipStatus.className = '';
+  }
+
+  if (lli8090Allowed) lli8090Allowed.textContent = '-';
+  if (lli8090Observed) lli8090Observed.textContent = '-';
+  if (lli8090Status) {
+    lli8090Status.textContent = '-';
+    lli8090Status.className = '';
+  }
+
+  if (lli90Allowed) lli90Allowed.textContent = '-';
+  if (lli90Observed) lli90Observed.textContent = '-';
+  if (lli90Status) {
+    lli90Status.textContent = '-';
+    lli90Status.className = '';
+  }
+
+  if (lliStatus) {
+    lliStatus.textContent = '-';
+    lliStatus.className = '';
+  }
+
   if (uwlrValue) uwlrValue.textContent = '-';
+  if (uwlrMax) uwlrMax.textContent = '-';
+  if (uwlrStatus) {
+    uwlrStatus.textContent = '-';
+    uwlrStatus.className = '';
+  }
   
   console.log('File cleared from memory');
 }

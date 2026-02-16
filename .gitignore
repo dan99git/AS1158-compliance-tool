@@ -3,20 +3,48 @@ node_modules/
 npm-debug.log
 yarn-debug.log
 yarn-error.log
+package-lock.json
 
 # Environment variables
 .env
 
-# Backups
+# Backups & temp files
 backups/
+*.bak
+*.tmp
+*.swp
+
+# Broken/accidental files
+public/.main-content*
+
+# Stored user data (generated at runtime)
+stored_files/
+
+# Sample/test IES files at root
+*.ies
+
+# Stray assets
+image.png
+
+# Apache config (irrelevant to Node.js)
+.htaccess
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# AI tool configs
+.clinerules/
+.playwright-mcp/
 
 # Logs
-logs
+logs/
 *.log
 
 # OS specific
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Docker volumes
 docker-volumes/
