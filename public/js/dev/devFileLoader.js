@@ -47,6 +47,7 @@ export function initFileLoader() {
         } else {
           console.log('Detected IES file');
           parseIESFile(text);
+          initializeGrids();
           ensureStandardHorizontalGrid(); // Normalize to 22.5° grid if needed
           initializeGrids();
           devState.loadedFile = file.name;
@@ -85,7 +86,8 @@ export function initFileLoader() {
         state.candelaValues = savedData.candelaValues || [];
         state.tiltAngle = savedData.tiltAngle || 0;
 
-        // Initialize grids
+        // Initialize grids before normalization so interpolation uses the current file, not a previous grid
+        initializeGrids();
         ensureStandardHorizontalGrid(); // Normalize to 22.5° grid if needed
         initializeGrids();
 

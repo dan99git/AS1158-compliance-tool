@@ -38,9 +38,20 @@ function resetDGIPFields() {
 
 // Calculate DGIP (Discomfort Glare Index for Pedestrians)
 // Accepts iesData object containing luminaireData, angles, candelaValues
-export function calculateDGIP(iesData) { 
+export function calculateDGIP(iesData, options = {}) { 
+  const {
+    updateUI = true,
+    tiltAngle = state.tiltAngle || 0,
+    mountingHeight: explicitMountingHeight = null,
+    mountingHeightOption = state.mountingHeightOption || 'below',
+    application: applicationInput = state.luminaireApplication || 'PA',
+    evaluationHorizontalAngles = null
+  } = options;
+
   // Reset DGIP fields first to clear any previous data
-  resetDGIPFields();
+  if (updateUI) {
+    resetDGIPFields();
+  }
 
   // Initialize validation variables at function scope
   let isValidForMaxDGIP = false;
@@ -54,10 +65,18 @@ export function calculateDGIP(iesData) {
   }
 
   // Get mounting height and application from global state (these are UI driven)
-  const mountingHeightOption = state.mountingHeightOption || 'below'; 
-  const mountingHeight = mountingHeightOption === 'below' ? 5.999 : 6;
-  const application = state.luminaireApplication || 'PA'; 
-  const tiltAngleT = state.tiltAngle || 0; // Use global tilt angle
+  const mountingHeight = Number.isFinite(explicitMountingHeight)
+    ? explicitMountingHeight
+    : (mountingHeightOption === 'below' ? 5.999 : 6);
+  const normalizeApplication = (value) => {
+    const text = String(value || '').toUpperCase();
+    if (text.includes('PR') || text.includes('PP')) return 'PR';
+    if (text.includes('LATM') || text.includes('ROUNDABOUT') || text.includes('CAR PARK')) return 'LATM';
+    if (text.includes('PA') || text.includes('PE')) return 'PA';
+    return value || 'PA';
+  };
+  const application = normalizeApplication(applicationInput); 
+  const tiltAngleT = tiltAngle; // Use explicit row/main tilt angle
 
   // Log for debugging
   console.log('Calculating DGIP with mounting height:', mountingHeight, ' Tilt:', tiltAngleT);
@@ -79,14 +98,13 @@ export function calculateDGIP(iesData) {
   let maxPhiAngle = 0;
   
   // Initialize calculation counter and steps array
-  state.dgipCalculationCount = 0;
-  state.calculationSteps = [];
+  let dgipCalculationCount = 0;
+  const calculationSteps = [];
   
   // Step 2: Define Evaluation Ranges (use 65-85 degrees for gamma)
   const verticalAnglesGamma = Array.from({ length: 21 }, (_, i) => 65 + i); 
-  // Use currently active horizontal angles (post-processing) with fallback to raw IES data
-  const horizontalAnglesPhiRaw = (Array.isArray(state.horizontalAngles) && state.horizontalAngles.length)
-    ? state.horizontalAngles
+  const horizontalAnglesPhiRaw = (Array.isArray(evaluationHorizontalAngles) && evaluationHorizontalAngles.length)
+    ? evaluationHorizontalAngles
     : (Array.isArray(iesData.horizontalAngles) ? iesData.horizontalAngles : []);
 
   const normalizeAngle = (angle) => ((angle % 360) + 360) % 360;
@@ -108,7 +126,7 @@ export function calculateDGIP(iesData) {
     }
   }
 
-  state.dgipHorizontalFilterInfo = {
+  const dgipHorizontalFilterInfo = {
     usingFilteredRange: tiltAngleT !== 0 && Boolean(filteredHorizontalAngles.length),
     applied: tiltAngleT !== 0 && filteredHorizontalAngles.length > 0 && filteredHorizontalAngles.length < horizontalAnglesPhiRaw.length,
     fallbackToFullSet: tiltAngleT === 0 || (tiltAngleT !== 0 && !filteredHorizontalAngles.length),
@@ -154,7 +172,7 @@ export function calculateDGIP(iesData) {
     for (const phi of horizontalAnglesPhi) {
       
       // Increment calculation counter
-      state.dgipCalculationCount++;
+      dgipCalculationCount++;
       
       // For reporting only
       const directionFactor = Math.cos((phi - tiltDirectionPhi0) * Math.PI / 180);
@@ -269,7 +287,7 @@ export function calculateDGIP(iesData) {
       }
       
       // Store calculation details
-      state.calculationSteps.push(calculationDetail);
+      calculationSteps.push(calculationDetail);
     }
   }
   
@@ -298,7 +316,7 @@ export function calculateDGIP(iesData) {
     let bestAlternative = 0;
     let bestAlternativeDetails = {};
     
-    for (const step of state.calculationSteps) {
+    for (const step of calculationSteps) {
   const isForwardHemisphereAlt = FORWARD_HEMISPHERE_ENABLED ? isForwardHemisphere(step.phi, tiltDirectionPhi0) : true;
       const hasReasonableArea = step.AL >= 0.001; // 1mm² minimum
       const isReasonableDGIP = step.dgipValue <= 100000; // Reasonable upper limit
@@ -329,7 +347,7 @@ export function calculateDGIP(iesData) {
   const complianceStatus = dgipForCompliance <= DGIPmax ? 'Compliant' : 'Non-Compliant';
   
   // Store results with both valid and absolute values
-  state.complianceResults.DGIP = {
+  const dgipResult = {
     valueValid: Math.round(maxDGIPValid),
     valueAbsolute: Math.round(maxDGIPAbsolute),
     valueForCompliance: Math.round(dgipForCompliance),
@@ -354,6 +372,20 @@ export function calculateDGIP(iesData) {
       forwardHemisphereEnabled: FORWARD_HEMISPHERE_ENABLED
     }
   };
+
+  if (!updateUI) {
+    return {
+      result: dgipResult,
+      calculationSteps,
+      calculationCount: dgipCalculationCount,
+      filterInfo: dgipHorizontalFilterInfo
+    };
+  }
+
+  state.complianceResults.DGIP = dgipResult;
+  state.dgipCalculationCount = dgipCalculationCount;
+  state.calculationSteps = calculationSteps;
+  state.dgipHorizontalFilterInfo = dgipHorizontalFilterInfo;
   
   // Update UI - with null checks to handle cases where elements might not be found
   const updateElement = (id, value) => {

@@ -35,6 +35,23 @@ body { min-height: 100%; }`;
   document.head.appendChild(style);
 }
 
+function buildActiveCandelaValues() {
+  const horizontalAngles = Array.isArray(state.horizontalAngles) ? state.horizontalAngles : [];
+  const verticalAngles = Array.isArray(state.verticalAngles) ? state.verticalAngles : [];
+  const activeGrid = state.tiltedCandelaGrid || state.originalCandelaGrid;
+
+  if (activeGrid && typeof activeGrid.sampleBilinear === 'function' && horizontalAngles.length && verticalAngles.length) {
+    return horizontalAngles.map(horizontalAngle => (
+      verticalAngles.map(verticalAngle => {
+        const value = activeGrid.sampleBilinear(horizontalAngle, verticalAngle);
+        return Number.isFinite(value) ? value : null;
+      })
+    ));
+  }
+
+  return Array.isArray(state.candelaValues) ? state.candelaValues : [];
+}
+
 function buildHostApi() {
   return {
     get verticalAngles() {
@@ -52,7 +69,7 @@ function buildHostApi() {
       return Number.isFinite(lumensPerLamp) ? lumensPerLamp : null;
     },
     getActiveCandelaGrid() {
-      return Array.isArray(state.candelaValues) ? state.candelaValues : [];
+      return buildActiveCandelaValues();
     },
     registerCandelaListener(callback) {
       return registerAppCandelaListener(() => {

@@ -1,10 +1,18 @@
 /* Table styles for Category P LTP's tab - Replicated from .spec-table and .spec-table-glare */
+#CategoryP {
+  overflow-x: auto;
+  overflow-y: visible;
+  max-width: 100%;
+  padding-bottom: 12px;
+}
+
 .spec-table-catp {
-  width: 100%;
+  width: max-content;
   margin: 0 auto;
   table-layout: auto; /* Changed from fixed to auto */
   border-collapse: collapse;
   min-width: 1800px; /* Ensure table is wide enough to show all columns */
+  max-width: none;
   font-size: 11px;
   white-space: nowrap;
 }

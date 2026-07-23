@@ -67,7 +67,7 @@ Built-in methodology tabs explaining:
 - Built-in User Guide modal
 - Licence & standards reference modal (full AS/NZS 1158 series listing)
 - File save/load (server-side Markdown storage)
-- Dev Lab (development/experimental features, gated behind `NODE_ENV`)
+- Dev Lab (development/experimental features, behind the app login)
 
 ---
 
@@ -93,7 +93,7 @@ npm install
 # 3. Create your environment file
 cp .env.example .env          # Linux/macOS
 # copy .env.example .env      # Windows CMD
-#    Edit .env and set a strong API_KEY (used to protect write/delete endpoints)
+#    Edit .env and set APP_AUTH_USERNAME plus a strong APP_AUTH_PASSWORD
 
 # 4. Start the server
 npm start
@@ -106,6 +106,10 @@ Open **http://localhost:8090** in your browser.
 ```bash
 # Option A: Docker Compose (recommended)
 docker compose up -d
+
+# Option A on macOS/Linux using the helper scripts
+sh ./start.sh
+sh ./stop.sh
 
 # Option B: Manual build
 docker build -t ies-tool .
@@ -138,7 +142,7 @@ Detailed documentation lives in the `docs/` directory:
 | Layer | Technology |
 |-------|-----------|
 | **Server** | Node.js 20 + Express 4 |
-| **Security** | helmet, cors, express-rate-limit, morgan, API-key auth |
+| **Security** | helmet, cors, express-rate-limit, morgan, username/password auth, optional API-key auth |
 | **Frontend** | Vanilla HTML/CSS/JS (ES modules), Canvas API |
 | **Photometrics** | Custom IES LM-63-2002 parser, CIE spherical tilt rotation, zonal flux integration |
 | **Container** | Docker (Alpine), Docker Compose |
@@ -159,7 +163,8 @@ No build step required — the frontend uses native ES modules loaded directly b
 │
 ├── public/                    # Static frontend (served at /)
 │   ├── index.html             # Main single-page application
-│   ├── dev.html               # Dev Lab (NODE_ENV=development only)
+│   ├── login.html             # App login page
+│   ├── dev.html               # Dev Lab
 │   ├── css/
 │   │   ├── styles.css         # Core layout, dark mode, cards
 │   │   ├── tables.css         # Shared table styles
@@ -221,30 +226,32 @@ No build step required — the frontend uses native ES modules loaded directly b
 
 ## API Reference
 
-The server exposes a small REST API for file persistence. All endpoints return JSON.
+The server exposes a small REST API for file persistence. In production, app and API routes require the configured username/password gate unless an optional `x-api-key` is supplied by a non-browser client.
 
-### Public Endpoints
+Browser logins also receive a signed workspace cookie. Stored Markdown files are scoped to that workspace, so separate browsers or machines do not share saved uploads unless they share the same workspace cookie.
+
+### Read Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
 | `GET` | `/api/sample-files` | List bundled sample IES files |
-| `GET` | `/api/files` | List all stored Markdown reports |
-| `GET` | `/api/file/:filename` | Read contents of a stored file |
+| `GET` | `/api/files` | List Markdown reports for the current workspace |
+| `GET` | `/api/file/:filename` | Read a Markdown report from the current workspace |
 
-### Protected Endpoints
+### Write Endpoints
 
-These require an `x-api-key` header matching the `API_KEY` environment variable.
+These require the app username/password gate. Non-browser clients may use `x-api-key` if `API_KEY` is configured.
 
 | Method | Path | Body | Description |
 |--------|------|------|-------------|
-| `POST` | `/api/file` | `{ "filename": "...", "content": "..." }` | Create or overwrite a Markdown file |
-| `DELETE` | `/api/file/:filename` | — | Delete a stored file |
+| `POST` | `/api/file` | `{ "filename": "...", "content": "..." }` | Create or overwrite a Markdown file in the current workspace |
+| `DELETE` | `/api/file/:filename` | — | Delete a stored file from the current workspace |
 
-In `production`, server startup fails unless `API_KEY` is set to a strong non-default value.
+In `production`, server startup fails unless `APP_AUTH_USERNAME` and a non-default `APP_AUTH_PASSWORD` of at least 10 characters are set.
 
 ### Rate Limiting
 
-All endpoints are rate-limited to **200 requests per 15-minute window** per IP.
+API endpoints are rate-limited to **200 requests per 15-minute window** per IP.
 
 ---
 
@@ -253,8 +260,10 @@ All endpoints are rate-limited to **200 requests per 15-minute window** per IP.
 | Variable | Default | Required | Description |
 |----------|---------|----------|-------------|
 | `PORT` | `8090` | No | HTTP listen port |
-| `NODE_ENV` | `development` | No | Set to `production` to disable Dev Lab access |
-| `API_KEY` | — | **Yes** | Secret for write/delete API authentication |
+| `NODE_ENV` | `development` | No | Runtime mode. In `production`, app auth is required |
+| `APP_AUTH_USERNAME` | — | **Yes** in production | Username for app access |
+| `APP_AUTH_PASSWORD` | — | **Yes** in production | Password for app access |
+| `API_KEY` | — | No | Optional secret for non-browser API clients |
 | `CORS_ORIGINS` | — | No | Comma-separated allowed browser origins for cross-origin API access |
 
 Copy `.env.example` to `.env` and fill in your values.
@@ -285,11 +294,12 @@ The Compose file:
 ### Behind a Reverse Proxy (Cloudflare Tunnel, nginx, etc.)
 
 The app binds to `0.0.0.0:8090`. Place your reverse proxy in front for HTTPS termination and domain routing. CORS is enabled by default.
+The included Docker Compose file publishes it on `127.0.0.1:8090` for local reverse proxies and Cloudflare Tunnel.
 
 ### Security Checklist
 
-- [ ] Set a strong, random `API_KEY` in `.env`
-- [ ] Set `NODE_ENV=production` to disable dev routes
+- [ ] Set a strong, random `APP_AUTH_PASSWORD` in `.env`
+- [ ] Set `NODE_ENV=production`
 - [ ] Run behind HTTPS (reverse proxy or tunnel)
 - [ ] Review rate-limit settings for your traffic profile
 - [ ] Ensure `stored_files/` volume is backed up

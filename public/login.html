@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in - IES Compliance Tool</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <img src="images/logo-dark.png" alt="ai Lighting">
+        </div>
+        <div>
+          <p class="auth-kicker">Private workspace</p>
+          <h1 id="login-title">IES Compliance Tool</h1>
+          <p class="auth-subtitle">AS/NZS 1158.3.1 Category P Lighting</p>
+        </div>
+      </div>
+
+      <form class="auth-form" action="/login" method="post">
+        <input type="hidden" id="next" name="next" value="/">
+
+        <div class="form-heading">
+          <h2>Sign in</h2>
+          <p>Use the app username and password.</p>
+        </div>
+
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button id="toggle-password" type="button" aria-controls="password" aria-pressed="false">Show</button>
+        </div>
+
+        <button id="submit-login" class="submit-button" type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/login.js" defer></script>
+</body>
+</html>

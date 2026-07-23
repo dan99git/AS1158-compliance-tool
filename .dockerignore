@@ -25,6 +25,8 @@ stored_files/
 POLAR-DIAGRAM/
 scripts/
 start.bat
+start.sh
+stop.sh
 image.png
 .htaccess
 
@@ -32,6 +34,8 @@ image.png
 .vscode/
 .clinerules/
 .playwright-mcp/
+.edge-*/
+.edge-*.png
 
 # Docker
 .dockerignore

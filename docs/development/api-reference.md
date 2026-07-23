@@ -16,19 +16,24 @@ Replace with your deployed hostname in production.
 
 ## Authentication
 
-Write and delete endpoints are protected by API key authentication. Include the key in the `x-api-key` HTTP header:
+In production, every app and API route except `/healthz` is protected by the app login using:
 
 ```
-x-api-key: your-secret-api-key
+APP_AUTH_USERNAME
+APP_AUTH_PASSWORD
 ```
 
-The API key is configured via the `API_KEY` environment variable. If `API_KEY` is not set, write/delete endpoints return **HTTP 503** (`"Server misconfiguration: API authentication is not configured."`) — they are disabled, not unprotected. In `production` mode, the server refuses to start without a valid `API_KEY`.
+Browser users sign in at `/login`; the server then sets a signed, HTTP-only session cookie and a signed workspace cookie. Non-browser clients may still send HTTP Basic credentials directly, or include an `x-api-key` header if the optional `API_KEY` environment variable is configured.
+
+Stored files are scoped by the workspace cookie. Two browsers using the same username and password get separate stored-file lists unless they share the same workspace cookie. API-key requests without a workspace cookie use the non-browser API storage bucket.
+
+In `production` mode, the server refuses to start unless `APP_AUTH_USERNAME` and a non-default `APP_AUTH_PASSWORD` of at least 10 characters are set.
 
 ---
 
 ## Rate Limiting
 
-All endpoints are rate-limited to **200 requests per 15-minute window** per IP address. Standard IETF rate limit headers are included in responses:
+API endpoints are rate-limited to **200 requests per 15-minute window** per IP address. Standard IETF rate limit headers are included in responses:
 
 | Header | Description |
 |--------|-------------|
@@ -68,7 +73,7 @@ Returns an empty array `[]` if no sample files are available.
 
 ### List Stored Files
 
-Returns the list of all Markdown files stored on the server.
+Returns the list of Markdown files stored in the current workspace.
 
 ```
 GET /api/files
@@ -92,7 +97,7 @@ Returns an array of filenames (strings). Only `.md` files are included.
 
 ### Read a Stored File
 
-Reads the contents of a single stored Markdown file.
+Reads the contents of a single Markdown file from the current workspace.
 
 ```
 GET /api/file/:filename
@@ -130,7 +135,7 @@ GET /api/file/:filename
 
 ### Save/Update a File
 
-Creates a new file or overwrites an existing one. **Requires API key.**
+Creates a new file or overwrites an existing one in the current workspace. **Requires app authentication.**
 
 ```
 POST /api/file
@@ -140,7 +145,6 @@ POST /api/file
 
 ```
 Content-Type: application/json
-x-api-key: your-secret-api-key
 ```
 
 **Request body:**
@@ -172,7 +176,7 @@ x-api-key: your-secret-api-key
 **Error response (401):**
 
 ```json
-{ "error": "Unauthorized: invalid or missing x-api-key header." }
+{ "error": "Authentication required." }
 ```
 
 **Error response (500):**
@@ -185,16 +189,10 @@ x-api-key: your-secret-api-key
 
 ### Delete a File
 
-Deletes a stored file. **Requires API key.**
+Deletes a stored file from the current workspace. **Requires app authentication.**
 
 ```
 DELETE /api/file/:filename
-```
-
-**Headers:**
-
-```
-x-api-key: your-secret-api-key
 ```
 
 **Path parameters:**
@@ -212,7 +210,7 @@ x-api-key: your-secret-api-key
 **Error response (401):**
 
 ```json
-{ "error": "Unauthorized: invalid or missing x-api-key header." }
+{ "error": "Authentication required." }
 ```
 
 **Error response (404):**
@@ -234,19 +232,20 @@ x-api-key: your-secret-api-key
 | Path | Serves | Description |
 |------|--------|-------------|
 | `/` | `public/` | Main application frontend |
+| `/login` | `public/login.html` | App login page |
 | `/polar-viewer/` | `public/polar-viewer/` | Embedded polar diagram viewer |
 | `/viewer/` | `templates/public/` | Template viewer (if templates exist) |
 | `/sample-ies-files/` | `templates/sample-ies-files/` | Sample IES file downloads |
-| `/dev` | `public/dev.html` | Dev Lab (development mode only) |
-| `/dev-access` | `public/dev-access.html` | Dev access page (development mode only) |
+| `/dev` | `public/dev.html` | Dev Lab |
+| `/dev-access` | `public/dev-access.html` | Dev access page |
 
-> `/dev` and `/dev-access` routes are only available when `NODE_ENV` is not set to `production`.
+> Static app routes require a valid login session in production, except the login page and its own assets.
 
 ---
 
 ## Error Handling
 
-All error responses follow a consistent format:
+Most JSON API errors follow this format:
 
 ```json
 { "error": "Human-readable error description." }
@@ -255,7 +254,7 @@ All error responses follow a consistent format:
 | Status Code | Meaning |
 |-------------|---------|
 | 400 | Bad request (missing required fields) |
-| 401 | Unauthorized (missing or invalid API key) |
+| 401 | Unauthorized (missing or invalid login session, Basic credentials, or API key) |
 | 404 | Resource not found |
 | 429 | Rate limit exceeded |
 | 500 | Internal server error |
@@ -268,20 +267,18 @@ All error responses follow a consistent format:
 
 ```bash
 # List stored files
-curl http://localhost:8090/api/files
+curl -u daniel:your-password http://localhost:8090/api/files
 
 # Read a file
-curl http://localhost:8090/api/file/FL50w.ies.md
+curl -u daniel:your-password http://localhost:8090/api/file/FL50w.ies.md
 
 # Save a file
-curl -X POST http://localhost:8090/api/file \
+curl -u daniel:your-password -X POST http://localhost:8090/api/file \
   -H "Content-Type: application/json" \
-  -H "x-api-key: your-secret" \
   -d '{"filename": "report.md", "content": "# My Report"}'
 
 # Delete a file
-curl -X DELETE http://localhost:8090/api/file/report.md \
-  -H "x-api-key: your-secret"
+curl -u daniel:your-password -X DELETE http://localhost:8090/api/file/report.md
 ```
 
 ### Using JavaScript (Fetch)
@@ -297,16 +294,14 @@ const { content } = await fetch('/api/file/FL50w.ies.md').then(r => r.json());
 await fetch('/api/file', {
   method: 'POST',
   headers: {
-    'Content-Type': 'application/json',
-    'x-api-key': 'your-secret'
+    'Content-Type': 'application/json'
   },
   body: JSON.stringify({ filename: 'report.md', content: '# Report' })
 });
 
 // Delete a file
 await fetch('/api/file/report.md', {
-  method: 'DELETE',
-  headers: { 'x-api-key': 'your-secret' }
+  method: 'DELETE'
 });
 ```
 

@@ -48,21 +48,24 @@ cd ies-compliance-tool
 cp .env.example .env
 
 # 3. Edit .env — at minimum, set:
-#    API_KEY=<a-strong-random-string>
+#    APP_AUTH_USERNAME=daniel
+#    APP_AUTH_PASSWORD=<a-strong-random-string>
 #    NODE_ENV=production
 
 # 4. Build and start
 docker compose up -d
 ```
 
-The app is now running at `http://<your-server-ip>:8090`.
+The app is now running at `http://localhost:8090`.
 
 ### What the Compose file does
 
 - **Builds** a Node 20 Alpine image with production dependencies only
 - **Runs** as a non-root user (`nodejs:1001`)
 - **Mounts** a named volume for `stored_files/` (persists across rebuilds)
+- **Scopes** browser-saved files by signed workspace cookie under `stored_files/sessions/`
 - **Reads** environment from your `.env` file
+- **Publishes** the app on `127.0.0.1:8090` for local reverse proxies and Cloudflare Tunnel
 - **Health checks** every 30 seconds via HTTP probe
 - **Restarts** automatically unless explicitly stopped
 
@@ -151,10 +154,12 @@ pm2 startup
 |----------|---------|----------|-------------|
 | `PORT` | `8090` | No | HTTP listen port |
 | `NODE_ENV` | `development` | **Yes** (set to `production`) | Disables dev routes and verbose logging |
-| `API_KEY` | — | **Yes** | Secret key for write/delete API endpoints. Generate with: `openssl rand -base64 32` |
+| `APP_AUTH_USERNAME` | — | **Yes** | Username for the app access gate |
+| `APP_AUTH_PASSWORD` | — | **Yes** | Password for the app access gate. Generate with: `openssl rand -base64 32` |
+| `API_KEY` | — | No | Optional secret key for non-browser API clients |
 | `CORS_ORIGINS` | — | No | Comma-separated allowed browser origins (e.g. `https://example.com,https://app.example.com`). If unset, CORS allows all origins. |
 
-### Generating a Strong API Key
+### Generating a Strong Password or API Key
 
 ```bash
 # Linux/macOS
@@ -291,7 +296,7 @@ journalctl -u ies-tool -f
 Point an uptime monitor (e.g., UptimeRobot, Healthchecks.io) at:
 
 ```
-GET http://your-domain:8090/
+GET http://your-domain:8090/healthz
 ```
 
 A 200 response indicates the app is running.
@@ -306,8 +311,10 @@ The app includes several security measures out of the box:
 |---------|---------|
 | **helmet** | Sets security HTTP headers (X-Content-Type-Options, X-Frame-Options, etc.) |
 | **cors** | CORS enabled — restrict allowed origins via `CORS_ORIGINS` env var |
-| **Rate limiting** | 200 req/15 min per IP |
-| **API key auth** | Write/delete endpoints require `x-api-key` header |
+| **Rate limiting** | API routes limited to 200 req/15 min per IP |
+| **Username/password auth** | App and API routes require the signed-cookie login in production |
+| **Workspace-scoped files** | Browser-saved Markdown files are scoped to a signed workspace cookie |
+| **Optional API key auth** | Non-browser API clients may use `x-api-key` when `API_KEY` is configured |
 | **Filename sanitisation** | Path traversal prevention on all file operations |
 | **Non-root Docker user** | Container runs as `nodejs:1001` |
 | **JSON body limit** | 5 MB max payload |
@@ -315,8 +322,8 @@ The app includes several security measures out of the box:
 ### Additional Recommendations
 
 - [ ] Run behind HTTPS (reverse proxy or tunnel)
-- [ ] Use a strong, unique `API_KEY` (32+ random characters)
-- [ ] Set `NODE_ENV=production` to disable dev routes
+- [ ] Use a strong, unique `APP_AUTH_PASSWORD` (32+ random characters)
+- [ ] Set `NODE_ENV=production`
 - [ ] If not using CORS, set `CORS_ORIGINS` to your domain(s) only
 - [ ] Regularly update dependencies: `npm audit` and `npm update`
 - [ ] Back up the `stored_files/` directory or Docker volume

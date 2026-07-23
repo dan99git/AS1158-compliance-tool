@@ -163,59 +163,55 @@ function getTabContent() {
     <h2>5. Accounting for Luminaire Tilt</h2>
     
     <p>
-      When a luminaire is tilted, the angle used for intensity lookup and area calculation must be adjusted:
+      The tool does not use the older one-dimensional shortcut <code>γ - θ<sub>tilt</sub></code> for tilted intensity lookup.
+      It re-aims the candela distribution using the CIE tilt transform, then samples the tilted grid at the observer-fixed
+      azimuth and elevation being evaluated.
     </p>
     
     <div class="formula">
-    γ<sub>eff</sub> = γ - θ<sub>tilt</sub>
+    I<sub>tilted</sub>(φ, γ) = reaimCandela(I<sub>source</sub>, θ<sub>tilt</sub>, φ<sub>0</sub> = 0°) sampled at (φ, γ)
     </div>
     
     <p>
       Where:
     </p>
     <ul>
-      <li><code>γ</code> = the absolute angle in the field (65°–85° from the ground's vertical)</li>
-      <li><code>θ<sub>tilt</sub></code> = the upward tilt angle of the luminaire</li>
-      <li><code>γ<sub>eff</sub></code> = the effective angle to use in the photometric data</li>
+      <li><code>φ</code> = horizontal azimuth angle being evaluated</li>
+      <li><code>γ</code> = vertical angle from the downward vertical, evaluated from 65° to 85°</li>
+      <li><code>θ<sub>tilt</sub></code> = installed upward tilt angle of the luminaire</li>
+      <li><code>φ<sub>0</sub></code> = tilt direction, currently C0 in this tool</li>
     </ul>
     
     <div class="caution-box">
-      <p><strong>Important:</strong> This adjustment is crucial for <em>both</em> the intensity lookup <em>and</em> the luminous area calculation.</p>
+      <p><strong>Important:</strong> Intensity is re-aimed with the CIE transform, while projected luminous area is calculated from the physical installed tilt and observer direction.</p>
     </div>
     
     <p>
-      When calculating A<sub>L</sub> for a tilted luminaire, we must use:
+      The projected luminous area used by the calculation is:
     </p>
     <div class="formula">
-    A<sub>L</sub> = L<sub>R</sub> × L<sub>P</sub> × cos(γ<sub>eff</sub>) = L<sub>R</sub> × L<sub>P</sub> × cos(γ - θ<sub>tilt</sub>)
+    A<sub>L</sub> = L<sub>R</sub> × L<sub>P</sub> × |sin(θ) × sin(γ) × cos(φ - φ<sub>0</sub>) + cos(θ) × cos(γ)|
     </div>
     
     <p>
-      <strong>Why this matters:</strong> The projected area depends on the luminaire's orientation relative to the 
-      viewing angle. When the luminaire is tilted, the angle at which it is viewed changes, affecting the apparent 
-      area. Using the absolute angle γ without adjustment would not correctly represent the actual projected area 
-      seen by an observer.
+      This keeps the projected area tied to the physical viewing geometry. It avoids treating a rear-facing or near-edge
+      observer direction as though it were simply a lower vertical angle in the photometric file.
     </p>
     
     <p>
-      The complete DGIP formula with tilt adjustment becomes:
+      The implemented DGIP value for each candidate direction is:
     </p>
     <div class="formula">
-    DGIP(γ, φ) = I(γ<sub>eff</sub>, φ) / √(L<sub>R</sub> × L<sub>P</sub> × cos(γ<sub>eff</sub>))
+    DGIP(φ, γ) = I<sub>tilted</sub>(φ, γ) / √(A<sub>L</sub>(φ, γ, θ))
     </div>
-    
-    <p>
-      Where φ represents the horizontal (azimuth) angle, and both the intensity I and the area calculation use 
-      the effective angle γ<sub>eff</sub> = γ - θ<sub>tilt</sub>.
-    </p>
     
     <div class="example-box">
       <p><strong>Example with Tilt:</strong> If evaluating at γ = 75° for a luminaire tilted upward by 10°:</p>
       <ol>
-        <li>Calculate effective angle: γ<sub>eff</sub> = 75° - 10° = 65°</li>
-        <li>Look up intensity at γ<sub>eff</sub> = 65° in the photometric data</li>
-        <li>Calculate area using: A<sub>L</sub> = L<sub>R</sub> × L<sub>P</sub> × cos(65°)</li>
-        <li>Compute DGIP using: DGIP = I(65°) / √(A<sub>L</sub>)</li>
+        <li>Re-aim the source candela grid by 10° using the CIE tilt transform.</li>
+        <li>Sample the re-aimed grid at the observer direction (φ, 75°).</li>
+        <li>Calculate A<sub>L</sub> from L<sub>R</sub>, L<sub>P</sub>, θ = 10°, γ = 75°, and the evaluated azimuth φ.</li>
+        <li>Compute DGIP using I<sub>tilted</sub>(φ, 75°) / √(A<sub>L</sub>).</li>
       </ol>
     </div>
     
@@ -234,17 +230,21 @@ function getTabContent() {
     </p>
     
     <div class="formula">
-    DGIP<sub>max</sub> = max<sub>γ=65°,66°,...,85°</sub> max<sub>φ=all azimuths</sub> [ I(γ-θ<sub>tilt</sub>, φ) / √(L<sub>R</sub> × L<sub>P</sub> × cos(γ-θ<sub>tilt</sub>)) ]
+    DGIP<sub>max</sub> = max<sub>γ=65°,66°,...,85°</sub> max<sub>φ</sub> [ I<sub>tilted</sub>(φ, γ) / √(A<sub>L</sub>(φ, γ, θ)) ]
     </div>
     
     <p>
       In practical terms, this means:
     </p>
     <ol>
-      <li>Calculate DGIP for each combination of vertical angle γ (from 65° to 85°) and horizontal angle φ</li>
+      <li>Calculate DGIP for each combination of vertical angle γ (from 65° to 85°) and evaluated horizontal angle φ</li>
       <li>Identify the maximum value among all these calculations</li>
       <li>This maximum value is DGIP<sub>max</sub></li>
     </ol>
+    
+    <div class="info-box">
+      <p><strong>Implemented validation:</strong> For non-zero tilt, the tool limits the maximum DGIP assessment to the forward hemisphere around C0 and applies validation gates for signal floor, projected-area floor, rear-hemisphere exclusion, and intensity uplift over the baseline photometered position. The absolute maximum is still reported separately for diagnostics.</p>
+    </div>
     
     <div class="caution-box">
       <p><strong>Note from the Standard:</strong> "It is possible that DGIP<sub>max</sub> may not coincide with the direction of I<sub>max</sub> within the required range of angles."</p>
@@ -260,20 +260,20 @@ function getTabContent() {
         <li><strong>Set Up Evaluation Range:</strong> 
           Prepare to evaluate each vertical angle γ from 65° to 85° (21 angles if using 1° increments).
         </li>
-        <li><strong>Apply Tilt Adjustment:</strong> 
-          For each γ, calculate the effective angle γ<sub>eff</sub> = γ - θ<sub>tilt</sub> to use in the photometric data.
+        <li><strong>Apply CIE Re-Aim:</strong> 
+          Build a tilted candela grid from the source photometry using the CIE tilt transform and the installed tilt angle.
         </li>
         <li><strong>Look Up Intensity Values:</strong> 
-          For each γ<sub>eff</sub>, find intensity values I(γ<sub>eff</sub>, φ) for all horizontal angles φ in the photometric data.
+          Sample I<sub>tilted</sub>(φ, γ) from the re-aimed grid for each evaluated observer direction.
         </li>
         <li><strong>Calculate Projected Area:</strong> 
-          For each γ<sub>eff</sub>, compute A<sub>L</sub>(γ<sub>eff</sub>) = L<sub>R</sub> × L<sub>P</sub> × cos(γ<sub>eff</sub>)
+          Compute A<sub>L</sub>(φ, γ, θ) from the physical installed tilt and observer direction.
         </li>
         <li><strong>Calculate DGIP for Every Angle Combination:</strong> 
-          For each combination of γ and φ, calculate DGIP(γ, φ) = I(γ<sub>eff</sub>, φ) / √(A<sub>L</sub>(γ<sub>eff</sub>))
+          For each combination of γ and φ, calculate DGIP(φ, γ) = I<sub>tilted</sub>(φ, γ) / √(A<sub>L</sub>(φ, γ, θ)).
         </li>
         <li><strong>Determine Maximum Value:</strong> 
-          Find the maximum DGIP value across all angle combinations.
+          Find the maximum valid DGIP value after the validation gates. Retain the absolute maximum separately for diagnostics.
         </li>
         <li><strong>Assess Compliance:</strong>
           Compare DGIP<sub>max</sub> with the allowable limit in Table 3.9 of the standard.

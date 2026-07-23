@@ -1,10 +1,18 @@
 /* Table styles for Control of Glare & UWL LTP's tab */
+#LuminaireSpecs {
+  overflow-x: auto;
+  overflow-y: visible;
+  max-width: 100%;
+  padding-bottom: 12px;
+}
+
 .spec-table-glare {
-  width: 100%;
+  width: max-content;
   margin: 0 auto;
   table-layout: auto;
   border-collapse: collapse;
   min-width: 1800px;
+  max-width: none;
   font-size: 11px;
   white-space: nowrap;
 }

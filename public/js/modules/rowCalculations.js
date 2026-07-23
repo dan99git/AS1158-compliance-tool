@@ -2,6 +2,7 @@
 
 import { state } from './globals.js';
 import { CandelaGrid, reaimCandela } from './tiltCalculations.js';
+import { calculateDGIP } from './calculations/dgip.js';
 
 function findNearestIndex(arr = [], target) {
   if (!arr || arr.length === 0 || target === undefined || target === null) return -1;
@@ -87,76 +88,28 @@ export function calculateRowCompliance(rowIndex) {
   const horizontalAngles = iesData.horizontalAngles || [];
   const verticalAngles = iesData.verticalAngles || [];
 
-  let maxDGIP = 0;
-  let maxIntensity = 0;
-  let criticalAngle = 0;
-  let criticalAdjustedAngle = 0;
-  let criticalLA = 0;
-  let maxPhiAngle = 0;
-
-  const tiltDirectionPhi0 = 0;
-  state.dgipCalculationCount = 0;
-  state.calculationSteps = [];
-
-  const MIN_AREA_THRESHOLD = 0.0001;
-  const sinT = Math.sin(tiltValue * Math.PI / 180);
-  const cosT = Math.cos(tiltValue * Math.PI / 180);
-
-  for (let gamma = 65; gamma <= 85; gamma++) {
-    horizontalAngles.forEach((phi) => {
-      state.dgipCalculationCount += 1;
-
-      const directionFactor = Math.cos((phi - tiltDirectionPhi0) * Math.PI / 180);
-      const gammaEff = gamma - (tiltValue * directionFactor);
-
-      const sinGamma = Math.sin(gamma * Math.PI / 180);
-      const cosGamma = Math.cos(gamma * Math.PI / 180);
-      const cosPhiPhi0 = Math.cos((phi - tiltDirectionPhi0) * Math.PI / 180);
-
-      let LA = roundedLR * roundedLP * Math.abs(sinT * sinGamma * cosPhiPhi0 + cosT * cosGamma);
-      if (LA < MIN_AREA_THRESHOLD) {
-        LA = MIN_AREA_THRESHOLD;
-      }
-
-      const intensityI = sampleIntensity(phi, gamma);
-      const dgipValue = LA > 0 ? intensityI / Math.sqrt(LA) : 0;
-
-      state.calculationSteps.push({
-        gamma,
-        phi,
-        gammaEff,
-        directionFactor,
-        tiltEffect: tiltValue * directionFactor,
-        AL: LA,
-        intensityI,
-        dgipValue
-      });
-
-      if (dgipValue > maxDGIP) {
-        maxDGIP = dgipValue;
-        maxIntensity = intensityI;
-        criticalAngle = gamma;
-        criticalAdjustedAngle = gammaEff;
-        criticalLA = LA;
-        maxPhiAngle = phi;
-      }
-    });
-  }
-
-  let DGIPmax;
-  switch (row.category) {
-    case 'LATMs, roundabouts, car parks':
-      DGIPmax = mountingHeight < 6 ? 42000 : 50000;
-      break;
-    case 'Subcategories PR and PP':
-      DGIPmax = mountingHeight < 6 ? 35000 : 40000;
-      break;
-    case 'Subcategories PA and PE':
-      DGIPmax = mountingHeight < 6 ? 42000 : 50000;
-      break;
-    default:
-      DGIPmax = mountingHeight < 6 ? 42000 : 50000;
-  }
+  const dgipCalculation = calculateDGIP(iesData, {
+    updateUI: false,
+    tiltAngle: tiltValue,
+    mountingHeight,
+    application: row.category
+  });
+  const dgipResult = dgipCalculation?.result || null;
+  const dgipDisplayLA = dgipResult
+    ? (dgipResult.LAValid > 0 ? dgipResult.LAValid : dgipResult.LAAbsolute)
+    : 0;
+  const dgipDisplayIntensity = dgipResult
+    ? (dgipResult.I_maxValid > 0 ? dgipResult.I_maxValid : dgipResult.I_maxAbsolute)
+    : 0;
+  const dgipDisplayCriticalAngle = dgipResult
+    ? (dgipResult.criticalAngleValid || dgipResult.criticalAngleAbsolute)
+    : 0;
+  const dgipDisplayAdjustedAngle = dgipResult
+    ? (dgipResult.criticalAdjustedAngleValid || dgipResult.criticalAdjustedAngleAbsolute)
+    : 0;
+  const dgipDisplayPhiAngle = dgipResult
+    ? (dgipResult.maxPhiAngleValid || dgipResult.maxPhiAngleAbsolute)
+    : 0;
 
   const totalLumens = (iesData.luminaireData['Lumens per Lamp'] || 0) * (iesData.luminaireData['Number of Lamps'] || 0);
   const luminaireFlux = totalLumens;
@@ -258,17 +211,21 @@ export function calculateRowCompliance(rowIndex) {
 
   row.complianceResults = {
     DGIP: {
-      value: Math.round(maxDGIP),
-      max: DGIPmax,
-      status: maxDGIP <= DGIPmax ? 'Compliant' : 'Non-Compliant',
+      value: dgipResult ? dgipResult.valueForCompliance : 0,
+      valueValid: dgipResult ? dgipResult.valueValid : 0,
+      valueAbsolute: dgipResult ? dgipResult.valueAbsolute : 0,
+      valueForCompliance: dgipResult ? dgipResult.valueForCompliance : 0,
+      max: dgipResult ? dgipResult.max : 0,
+      status: dgipResult ? dgipResult.status : 'Error',
       mountingHeight,
-      LA: criticalLA,
-      I_max: Math.round(maxIntensity),
+      LA: dgipDisplayLA,
+      I_max: Math.round(dgipDisplayIntensity),
       I_66: Math.round(intensity66),
-      criticalAngle,
-      criticalAdjustedAngle,
-      maxPhiAngle,
-      category: row.category
+      criticalAngle: dgipDisplayCriticalAngle,
+      criticalAdjustedAngle: dgipDisplayAdjustedAngle,
+      maxPhiAngle: dgipDisplayPhiAngle,
+      category: row.category,
+      validationParams: dgipResult ? dgipResult.validationParams : null
     },
     LLI: {
       '80-90': {

@@ -2,12 +2,12 @@
 
 import { state } from './globals.js';
 
-// Standardized export grid: 25 horizontal angles (15° spacing) × 181 vertical angles (1° spacing)
-const EXPORT_HORIZONTAL_STEP = 15;
+// Standardized export grid: 17 horizontal angles (22.5° spacing) × 181 vertical angles (1° spacing)
+const EXPORT_HORIZONTAL_STEP = 22.5;
 const EXPORT_HORIZONTAL_ANGLES = Array.from(
   { length: Math.floor(360 / EXPORT_HORIZONTAL_STEP) + 1 },
   (_, idx) => idx * EXPORT_HORIZONTAL_STEP
-); // [0, 15, 30, 45, ..., 345, 360]
+); // [0, 22.5, 45, 67.5, ..., 337.5, 360]
 
 const EXPORT_VERTICAL_STEP = 1;
 const EXPORT_VERTICAL_ANGLES = Array.from(
@@ -21,16 +21,10 @@ function getActiveCandelaGrid() {
   return state.tiltedCandelaGrid || state.originalCandelaGrid || null;
 }
 
-function normalizeAngle(value) {
-  if (!Number.isFinite(value)) return 0;
-  const wrapped = value % 360;
-  return wrapped < 0 ? wrapped + 360 : wrapped;
-}
-
 function getHorizontalAnglesForExport() {
-  // ALWAYS export standardized 25-angle grid (15° spacing: 0°, 15°, 30°, ..., 360°)
+  // ALWAYS export standardized 17-angle grid (22.5° spacing: 0°, 22.5°, ..., 360°)
   // This ensures consistent resolution across all exports and allows comparison with originals
-  return EXPORT_HORIZONTAL_ANGLES.map((angle) => parseFloat(normalizeAngle(angle).toFixed(3)));
+  return EXPORT_HORIZONTAL_ANGLES.map((angle) => parseFloat(angle.toFixed(3)));
 }
 
 function formatNumber(value, decimals = 6) {
@@ -130,7 +124,7 @@ function gatherKeywordLines(includeMetadata) {
     
     // Add resolution info
     if (!keywordsUpper.has('RESOLUTION')) {
-      keywordLines.push('[RESOLUTION] 25 horizontal x 181 vertical angles (15deg x 1deg)');
+      keywordLines.push('[RESOLUTION] 17 horizontal x 181 vertical angles (22.5deg x 1deg)');
     }
     
     // Add transformation details

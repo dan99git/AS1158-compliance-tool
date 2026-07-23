@@ -57,7 +57,6 @@ export function renderCandelaTable() {
     return;
   }
 
-  const hAngles = state.horizontalAngles;
   const vAngles = state.verticalAngles;
   const heatmapEnabled = document.getElementById('heatmap-enabled')?.checked;
   const colorScheme = document.getElementById('heatmap-scheme')?.value || 'thermal';
@@ -66,45 +65,59 @@ export function renderCandelaTable() {
 
   // Create custom layout array (mirroring main app)
   const customLayout = createCustomLayoutArray();
+  const displayedColumnCount = customLayout.filter(item => !item.isDivider).length;
+  const sampleLayoutValue = (angle, verticalAngle) => {
+    if (grid && typeof grid.sampleBilinear === 'function') {
+      const value = grid.sampleBilinear(angle, verticalAngle);
+      if (Number.isFinite(value)) return value;
+    }
+    return NaN;
+  };
 
   // Find global min/max for heatmap scaling
   let minValue = Infinity;
-  let maxValue = 0;
+  let maxValue = -Infinity;
   let sumValue = 0;
   let countValue = 0;
   let globalMaxRow = -1;
-  let globalMaxCol = -1;
+  let globalMaxLayoutIndex = -1;
 
   // First pass: find global max and stats
   const rowMaxValues = [];
   for (let v = 0; v < vAngles.length; v++) {
-    let rowMax = 0;
-    const rowMaxCols = [];
+    let rowMax = -Infinity;
+    const rowMaxLayoutIndexes = [];
 
-    for (let h = 0; h < hAngles.length; h++) {
-      const I = state.candelaValues[h][v];
+    customLayout.forEach((item, layoutIndex) => {
+      if (item.isDivider) return;
+      const I = sampleLayoutValue(item.angle, vAngles[v]);
+      if (!Number.isFinite(I)) return;
       if (I > maxValue) {
         maxValue = I;
         globalMaxRow = v;
-        globalMaxCol = h;
+        globalMaxLayoutIndex = layoutIndex;
       }
       if (I < minValue) minValue = I;
-      if (I > rowMax) rowMax = I;
+      if (I > rowMax + 0.001) {
+        rowMax = I;
+        rowMaxLayoutIndexes.length = 0;
+        rowMaxLayoutIndexes.push(layoutIndex);
+      } else if (Math.abs(I - rowMax) <= 0.001) {
+        rowMaxLayoutIndexes.push(layoutIndex);
+      }
       sumValue += I;
       countValue++;
-    }
+    });
 
-    // Find all columns with row max
-    for (let h = 0; h < hAngles.length; h++) {
-      if (Math.abs(state.candelaValues[h][v] - rowMax) < 0.001) {
-        rowMaxCols.push(h);
-      }
-    }
-
-    rowMaxValues.push({ value: rowMax, cols: rowMaxCols });
+    rowMaxValues.push({
+      value: Number.isFinite(rowMax) ? rowMax : 0,
+      layoutIndexes: rowMaxLayoutIndexes
+    });
   }
 
-  const avgValue = sumValue / countValue;
+  if (!Number.isFinite(minValue)) minValue = 0;
+  if (!Number.isFinite(maxValue)) maxValue = 0;
+  const avgValue = countValue ? sumValue / countValue : 0;
 
   // Build table HTML with main app structure
   table.innerHTML = '';
@@ -162,9 +175,8 @@ export function renderCandelaTable() {
         cell.className = 'divider-cell';
         cell.title = `Negative gamma: ${negGamma}°`;
       } else {
-        const h = item.originalIndex;
-        const I = state.candelaValues[h][vIdx];
-        cell.textContent = Math.round(I);
+        const I = sampleLayoutValue(item.angle, gamma);
+        cell.textContent = Number.isFinite(I) ? Math.round(I) : '-';
 
         // Add sector cell classes
         if (item.sector === 'C270') cell.classList.add('sector-c270-cell');
@@ -177,17 +189,17 @@ export function renderCandelaTable() {
         if (item.isDuplicate) cell.classList.add('duplicate-cell');
 
         // Highlight row max
-        if (rowMaxValues[vIdx].cols.includes(h)) {
+        if (rowMaxValues[vIdx].layoutIndexes.includes(customLayout.indexOf(item))) {
           cell.classList.add('imax-value');
         }
 
         // Highlight global max
-        if (vIdx === globalMaxRow && h === globalMaxCol) {
+        if (vIdx === globalMaxRow && (customLayout.indexOf(item) === globalMaxLayoutIndex || Math.abs(I - maxValue) <= 0.001)) {
           cell.classList.add('global-imax');
         }
 
         // Apply heatmap color overlay
-        if (heatmapEnabled) {
+        if (heatmapEnabled && Number.isFinite(I)) {
           const normalized = (I - minValue) / (maxValue - minValue || 1);
           const color = getHeatmapColorForScheme(normalized * intensityPct, colorScheme);
           const luminance = getColorLuminance(color);
@@ -196,7 +208,7 @@ export function renderCandelaTable() {
           cell.style.color = luminance > 0.5 ? '#000' : '#fff';
         }
 
-        cell.title = `C=${Math.round(item.angle)}°, γ=${Math.round(gamma)}°, I=${Math.round(I)} cd`;
+        cell.title = `C=${item.angle}°, γ=${Math.round(gamma)}°, I=${Number.isFinite(I) ? Math.round(I) : '-'} cd`;
       }
 
       row.appendChild(cell);
@@ -213,82 +225,46 @@ export function renderCandelaTable() {
       Min: ${minValue.toFixed(1)} cd &nbsp;|&nbsp;
       Max: ${maxValue.toFixed(1)} cd &nbsp;|&nbsp;
       Avg: ${avgValue.toFixed(1)} cd &nbsp;|&nbsp;
-      Grid: ${hAngles.length} × ${vAngles.length} &nbsp;|&nbsp;
+      Grid: ${displayedColumnCount} × ${vAngles.length} &nbsp;|&nbsp;
       Heatmap: ${heatmapEnabled ? colorScheme : 'OFF'}
     `;
   }
 
-  console.log(`Candela table rendered: ${hAngles.length}×${vAngles.length}, max=${maxValue.toFixed(1)} cd`);
+  console.log(`Candela table rendered: ${displayedColumnCount}×${vAngles.length}, max=${maxValue.toFixed(1)} cd`);
 }
 
 // Create custom layout array (mirroring main app structure)
 function createCustomLayoutArray() {
   const layout = [];
   const processedAngles = new Set();
+  const step = 22.5;
+  const findHorizontalAngleIndex = (targetAngle) => (
+    state.horizontalAngles.findIndex(angle => Math.abs(angle - targetAngle) < 0.1)
+  );
+  const addAngle = (angle, sector, forceDuplicate = false) => {
+    const index = findHorizontalAngleIndex(angle);
+    layout.push({
+      angle,
+      originalIndex: index,
+      sector,
+      isDuplicate: forceDuplicate || processedAngles.has(angle)
+    });
+    processedAngles.add(angle);
+  };
 
   // Blue sector: C270→C0→C90
-  for (let angle = 270; angle < 360; angle += 15) {
-    const index = state.horizontalAngles.indexOf(angle);
-    if (index !== -1) {
-      layout.push({ angle, originalIndex: index, sector: 'C270', isDuplicate: false });
-      processedAngles.add(angle);
-    }
-  }
-
-  const c0Index = state.horizontalAngles.indexOf(0);
-  if (c0Index !== -1) {
-    layout.push({ angle: 0, originalIndex: c0Index, sector: 'C0', isDuplicate: processedAngles.has(0) });
-    processedAngles.add(0);
-  }
-
-  for (let angle = 15; angle <= 75; angle += 15) {
-    const index = state.horizontalAngles.indexOf(angle);
-    if (index !== -1) {
-      layout.push({ angle, originalIndex: index, sector: 'C0', isDuplicate: processedAngles.has(angle) });
-      processedAngles.add(angle);
-    }
-  }
-
-  const c90Index = state.horizontalAngles.indexOf(90);
-  if (c90Index !== -1) {
-    layout.push({ angle: 90, originalIndex: c90Index, sector: 'C90', isDuplicate: processedAngles.has(90) });
-    processedAngles.add(90);
-  }
+  for (let angle = 270; angle < 360; angle += step) addAngle(angle, 'C270');
+  for (let angle = 0; angle < 90; angle += step) addAngle(angle, 'C0');
+  addAngle(90, 'C90');
 
   // Divider
   layout.push({ angle: null, originalIndex: -1, sector: 'divider', isDuplicate: false, isDivider: true });
 
   // Orange sector: C90→C180→C270
-  if (c90Index !== -1) {
-    layout.push({ angle: 90, originalIndex: c90Index, sector: 'C90_ORANGE', isDuplicate: true });
-  }
-
-  for (let angle = 105; angle <= 165; angle += 15) {
-    const index = state.horizontalAngles.indexOf(angle);
-    if (index !== -1) {
-      layout.push({ angle, originalIndex: index, sector: 'C90_ORANGE', isDuplicate: processedAngles.has(angle) });
-      processedAngles.add(angle);
-    }
-  }
-
-  const c180Index = state.horizontalAngles.indexOf(180);
-  if (c180Index !== -1) {
-    layout.push({ angle: 180, originalIndex: c180Index, sector: 'C180', isDuplicate: processedAngles.has(180) });
-    processedAngles.add(180);
-  }
-
-  for (let angle = 195; angle <= 255; angle += 15) {
-    const index = state.horizontalAngles.indexOf(angle);
-    if (index !== -1) {
-      layout.push({ angle, originalIndex: index, sector: 'C180', isDuplicate: processedAngles.has(angle) });
-      processedAngles.add(angle);
-    }
-  }
-
-  const c270Index = state.horizontalAngles.indexOf(270);
-  if (c270Index !== -1) {
-    layout.push({ angle: 270, originalIndex: c270Index, sector: 'C270_ORANGE', isDuplicate: true });
-  }
+  addAngle(90, 'C90_ORANGE', true);
+  for (let angle = 90 + step; angle < 180; angle += step) addAngle(angle, 'C90_ORANGE');
+  for (let angle = 180; angle < 270; angle += step) addAngle(angle, 'C180');
+  addAngle(270, 'C270_ORANGE', true);
 
   return layout;
 }
